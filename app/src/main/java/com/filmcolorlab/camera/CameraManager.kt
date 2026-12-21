@@ -168,7 +168,7 @@ class CameraManager(private val context: Context) : SensorEventListener {
             builder.setCaptureRequestOption(CaptureRequest.CONTROL_AWB_MODE, CaptureRequest.CONTROL_AWB_MODE_AUTO)
         }
 
-        c2Control.captureRequestOptions = builder.build()
+        c2Control.setCaptureRequestOptions(builder.build())
     }
 
     fun tapToFocus(normX: Float, normY: Float, lockAf: Boolean) {
