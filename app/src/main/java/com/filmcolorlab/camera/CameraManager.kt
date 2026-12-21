@@ -35,12 +35,14 @@ import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
+import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.LifecycleOwner
 import com.filmcolorlab.engine.ImageProcessor
 import com.filmcolorlab.model.CameraManualSettings
 import com.filmcolorlab.model.SceneDrAnalysis
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.io.ByteArrayInputStream
 import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -85,7 +87,6 @@ class CameraManager(private val context: Context) : SensorEventListener {
             }
             if (rotation != currentTargetRotation) {
                 currentTargetRotation = rotation
-                imageCapture?.targetRotation = rotation
                 _uiRotationDegrees.value = when (rotation) {
                     Surface.ROTATION_90 -> 90f    // Landscape left (top of phone on left)
                     Surface.ROTATION_270 -> -90f  // Landscape right (top of phone on right)
@@ -174,7 +175,6 @@ class CameraManager(private val context: Context) : SensorEventListener {
             imageCapture = ImageCapture.Builder()
                 .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
                 .setJpegQuality(98)
-                .setTargetRotation(currentTargetRotation)
                 .setResolutionSelector(captureResSelector)
                 .build()
 
@@ -268,22 +268,41 @@ class CameraManager(private val context: Context) : SensorEventListener {
     @SuppressLint("UnsafeOptInUsageError")
     fun captureHighResBitmap(onCaptured: (Bitmap) -> Unit, onError: (Throwable) -> Unit) {
         val cap = imageCapture ?: return onError(IllegalStateException("Camera not bound"))
-        cap.targetRotation = currentTargetRotation
+        val shotOrientation = currentTargetRotation
         cap.takePicture(cameraExecutor, object : ImageCapture.OnImageCapturedCallback() {
             override fun onCaptureSuccess(image: ImageProxy) {
                 try {
-                    val rotation = image.imageInfo.rotationDegrees
-                    val rawBmp = if (image.format == ImageFormat.JPEG) {
+                    // Step 1: Decode raw pixels & extract authoritative sensor-to-portrait rotation
+                    val (rawBmp, sensorToPortraitDeg) = if (image.format == ImageFormat.JPEG) {
                         val buffer = image.planes[0].buffer
                         val bytes = ByteArray(buffer.remaining())
                         buffer.get(bytes)
-                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        val exifDeg = runCatching {
+                            val exif = ExifInterface(ByteArrayInputStream(bytes))
+                            when (exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+                                ExifInterface.ORIENTATION_ROTATE_90 -> 90
+                                ExifInterface.ORIENTATION_ROTATE_180 -> 180
+                                ExifInterface.ORIENTATION_ROTATE_270 -> 270
+                                else -> image.imageInfo.rotationDegrees
+                            }
+                        }.getOrDefault(image.imageInfo.rotationDegrees)
+                        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
                             ?: error("JPEG decode returned null")
+                        Pair(bmp, exifDeg)
                     } else {
-                        image.toBitmap()
+                        Pair(image.toBitmap(), image.imageInfo.rotationDegrees)
                     }
-                    // Keep crisp high resolution up to 3840px (~11MP) for sharp detail
-                    val oriented = orientAndScaleForGpu(rawBmp, rotation, maxLongEdge = 3840)
+
+                    // Step 2: Add physical hold-angle delta so photo is ALWAYS upright in 0/90/180/270
+                    val physicalDeltaDeg = when (shotOrientation) {
+                        Surface.ROTATION_90 -> -90   // Held landscape left (top of phone on left)
+                        Surface.ROTATION_270 -> 90   // Held landscape right (top of phone on right)
+                        Surface.ROTATION_180 -> 180  // Held upside down
+                        else -> 0                    // Held portrait upright
+                    }
+                    val totalRotation = ((sensorToPortraitDeg + physicalDeltaDeg) % 360 + 360) % 360
+
+                    val oriented = orientAndScaleForGpu(rawBmp, totalRotation, maxLongEdge = 3840)
                     if (oriented !== rawBmp) rawBmp.recycle()
                     onCaptured(oriented)
                 } catch (e: Exception) {

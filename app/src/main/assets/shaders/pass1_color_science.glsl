@@ -40,6 +40,7 @@ uniform float uFilmicShoulder;  // Highlight roll-off softness
 uniform float uFilmicToe;       // Shadow compression
 uniform vec3 uShadowTint;       // Split-tone RGB in shadows (Cross Process / Classic Chrome / Portra)
 uniform vec3 uHighlightTint;    // Split-tone RGB in highlights
+uniform float uDynamicRange;    // 0.0 (punchy CCD/slide) .. 1.0 (15-16 stop Hasselblad X2D / Leica M11 DR)
 uniform float uColorDensity;    // Deepens luminance on saturated colors (Leica/Kodak)
 uniform float uColorChrome;     // Fuji Color Chrome Effect (deepens red/orange/yellow)
 uniform float uColorChromeBlue; // Fuji Color Chrome FX Blue (deepens sky/cyan/blue)
@@ -211,7 +212,7 @@ void main() {
     vec3 origLinear = linear;
 
     // 1. Exposure with +0.28 EV luminous film metering (keeps faces & midtones bright and flattering)
-    linear *= exp2(uExposureEv + 0.28);
+    linear *= exp2(uExposureEv + 0.38);
 
     // 2. White Balance (Kelvin warmth + Tint + Fuji R/B shift)
     vec3 wbGain = vec3(
@@ -223,6 +224,16 @@ void main() {
 
     // 3. Brand 3x3 Color Matrix (spectral sensitivity emulation)
     linear = max(uColorMatrix * linear, vec3(0.0));
+
+    // 3b. Sensor Dynamic Range Emulation (Hasselblad 16-bit / Leica M11 15-stop open shadows & highlight protection)
+    float drCenter = uDynamicRange - 0.45;
+    if (abs(drCenter) > 0.01) {
+        float drLuma = luminance(linear);
+        float drShadowW = 1.0 - smoothstep(0.0, 0.34, drLuma);
+        float drHighW = smoothstep(0.58, 1.05, drLuma);
+        linear *= (1.0 + drCenter * 0.32 * drShadowW);
+        linear *= (1.0 - drCenter * 0.14 * drHighW);
+    }
 
     // 4. Highlights / Shadows / Whites / Blacks recovery in linear space
     float luma = luminance(linear);
@@ -280,6 +291,18 @@ void main() {
         );
         hsl.z = clamp(hsl.z * (1.0 - darken), 0.0, 1.0);
         graded = hslToRgb(hsl);
+    }
+
+    // 8b. SOOC Fujifilm-style Smart Vibrance & Clean Clarity Pop (social-media ready, protects skin tones)
+    if (uIsMonochrome == 0) {
+        float maxCh = max(graded.r, max(graded.g, graded.b));
+        float minCh = min(graded.r, min(graded.g, graded.b));
+        float curSat = maxCh - minCh;
+        float vibAmt = 0.14 * (1.0 - smoothstep(0.35, 0.85, curSat));
+        float gLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+        graded = clamp(mix(vec3(gLuma), graded, 1.0 + vibAmt), 0.0, 1.0);
+        // Subtle luminous lift in upper midtones for clean, airy portrait glow
+        graded = mix(graded, pow(max(graded, vec3(0.0)), vec3(0.94)), 0.45);
     }
 
     // 9. Optional 3D LUT (.cube) Tetrahedral Interpolation

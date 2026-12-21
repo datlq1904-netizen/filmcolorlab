@@ -295,6 +295,7 @@ class ImageProcessor(
         val ht = profile.toneCurve.highlightTint
         GLES30.glUniform3f(GLES30.glGetUniformLocation(progPass1Color, "uShadowTint"), st.getOrElse(0) { 0f }, st.getOrElse(1) { 0f }, st.getOrElse(2) { 0f })
         GLES30.glUniform3f(GLES30.glGetUniformLocation(progPass1Color, "uHighlightTint"), ht.getOrElse(0) { 0f }, ht.getOrElse(1) { 0f }, ht.getOrElse(2) { 0f })
+        GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass1Color, "uDynamicRange"), profile.optics.dynamicRange)
         GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass1Color, "uColorDensity"), profile.optics.colorDensity)
         GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass1Color, "uColorChrome"), (profile.optics.colorChrome + params.fujiColorChromeOffset).coerceIn(0f, 1.2f))
         GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass1Color, "uColorChromeBlue"), (profile.optics.colorChromeBlue + params.fujiColorChromeBlueOffset).coerceIn(0f, 1.2f))
@@ -322,6 +323,7 @@ class ImageProcessor(
         GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass2Optics, "uMicroContrast"), profile.optics.microContrast + params.microContrastOffset)
         GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass2Optics, "uClarityRadius"), profile.optics.clarityRadius)
         GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass2Optics, "uBokehStrength"), params.bokehStrength)
+        GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass2Optics, "uOpticalDepthFalloff"), profile.optics.opticalDepthFalloff)
         drawQuad()
 
         // --- PASS 3: Extract Highlights (> 0.85) ---

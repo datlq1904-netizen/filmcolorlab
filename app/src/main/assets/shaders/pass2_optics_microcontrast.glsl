@@ -9,6 +9,7 @@ uniform vec2 uTexelSize;
 uniform float uMicroContrast; // Leica 3D Pop / Local Micro-Contrast
 uniform float uClarityRadius; // Scaled cleanly to tight optical kernel (no blotchy halos)
 uniform float uBokehStrength;
+uniform float uOpticalDepthFalloff; // Subtle medium-format / full-frame lens peripheral depth falloff
 
 in vec2 vTexCoord;
 out vec4 fragColor;
@@ -75,6 +76,22 @@ void main() {
                 bWeight += specW;
             }
             result = mix(result, bokehAccum / max(bWeight, 1e-4), blurFactor);
+        }
+    }
+
+    // 3. Subtle Medium-Format / Full-Frame Optical Depth Falloff (keeps center subject 100% razor-sharp)
+    if (uOpticalDepthFalloff > 0.01) {
+        float radial = length((vTexCoord - 0.5) * vec2(1.0, 1.15));
+        float falloff = smoothstep(0.46, 0.92, radial) * uOpticalDepthFalloff;
+        if (falloff > 0.01) {
+            vec2 oStep = uTexelSize * (1.2 + falloff * 2.2);
+            vec3 softEdge = (
+                texture(uColorTex, clamp(vTexCoord + vec2( oStep.x,  oStep.y), 0.001, 0.999)).rgb +
+                texture(uColorTex, clamp(vTexCoord + vec2(-oStep.x,  oStep.y), 0.001, 0.999)).rgb +
+                texture(uColorTex, clamp(vTexCoord + vec2( oStep.x, -oStep.y), 0.001, 0.999)).rgb +
+                texture(uColorTex, clamp(vTexCoord + vec2(-oStep.x, -oStep.y), 0.001, 0.999)).rgb
+            ) * 0.25;
+            result = mix(result, softEdge, clamp(falloff * 0.55, 0.0, 0.35));
         }
     }
 

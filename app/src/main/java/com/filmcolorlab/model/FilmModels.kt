@@ -8,7 +8,8 @@ enum class CameraBrand(val displayName: String) {
     LEICA("Leica"),
     RICOH("Ricoh GR"),
     LUMIX("Lumix"),
-    KODAK("Kodak")
+    KODAK("Kodak"),
+    HASSELBLAD("Hasselblad")
 }
 
 @Serializable
@@ -48,7 +49,9 @@ data class OpticsParams(
     val colorChrome: Float = 0.2f,
     val colorChromeBlue: Float = 0.15f,
     val vignetteStrength: Float = 0.15f,
-    val vignetteFeather: Float = 0.65f
+    val vignetteFeather: Float = 0.65f,
+    val dynamicRange: Float = 0.45f,
+    val opticalDepthFalloff: Float = 0.0f
 )
 
 @Serializable

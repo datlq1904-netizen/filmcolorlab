@@ -789,8 +789,36 @@ fun CameraScreen(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        OutlinedButton(
+                            onClick = {
+                                val targetUri = lastCapturedUri
+                                if (targetUri != null) {
+                                    scope.launch {
+                                        val deleted = withContext(Dispatchers.IO) {
+                                            runCatching {
+                                                context.contentResolver.delete(targetUri, null, null) > 0
+                                            }.getOrDefault(false)
+                                        }
+                                        if (deleted) {
+                                            lastCapturedThumb?.recycle()
+                                            lastCapturedThumb = null
+                                            lastCapturedUri = null
+                                            lastCapturedLabel = ""
+                                            showLightbox = false
+                                            Toast.makeText(context, "Đã xóa ảnh", Toast.LENGTH_SHORT).show()
+                                        } else {
+                                            Toast.makeText(context, "Không thể xóa ảnh", Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
+                                }
+                            },
+                            border = androidx.compose.foundation.BorderStroke(1.dp, LeicaRed),
+                            modifier = Modifier.weight(0.9f)
+                        ) {
+                            Text("Xóa ảnh", fontSize = 12.sp, color = LeicaRed, fontWeight = FontWeight.SemiBold)
+                        }
                         OutlinedButton(
                             onClick = {
                                 lastCapturedUri?.let { uri ->
@@ -805,16 +833,16 @@ fun CameraScreen(
                             },
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Mở Thư viện", fontSize = 12.sp, color = WarmWhite)
+                            Text("Thư viện", fontSize = 12.sp, color = WarmWhite)
                         }
                         Button(
                             onClick = {
                                 showLightbox = false
                                 onOpenEditor(lastCapturedUri)
                             },
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1.1f)
                         ) {
-                            Text("Chỉnh trong Editor", fontSize = 12.sp)
+                            Text("Chỉnh màu", fontSize = 12.sp)
                         }
                     }
                 }
@@ -857,4 +885,5 @@ private fun brandAccentColor(brand: CameraBrand): Color = when (brand) {
     CameraBrand.RICOH -> Color(0xFFB8B0A0)
     CameraBrand.LUMIX -> Color(0xFFCC8B3C)
     CameraBrand.KODAK -> KodakAmber
+    CameraBrand.HASSELBLAD -> Color(0xFFE86A24)
 }

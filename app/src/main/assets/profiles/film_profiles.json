@@ -96,7 +96,9 @@
       "colorChrome": 0.45,
       "colorChromeBlue": 0.3,
       "vignetteStrength": 0.18,
-      "vignetteFeather": 0.65
+      "vignetteFeather": 0.65,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.22,
@@ -202,7 +204,9 @@
       "colorChrome": 0.6,
       "colorChromeBlue": 0.35,
       "vignetteStrength": 0.22,
-      "vignetteFeather": 0.6
+      "vignetteFeather": 0.6,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.34,
@@ -308,7 +312,9 @@
       "colorChrome": 0.15,
       "colorChromeBlue": 0.15,
       "vignetteStrength": 0.12,
-      "vignetteFeather": 0.7
+      "vignetteFeather": 0.7,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.1,
@@ -414,7 +420,9 @@
       "colorChrome": 0.5,
       "colorChromeBlue": 0.55,
       "vignetteStrength": 0.2,
-      "vignetteFeather": 0.6
+      "vignetteFeather": 0.6,
+      "dynamicRange": 0.28,
+      "opticalDepthFalloff": 0.06
     },
     "grain": {
       "amount": 0.12,
@@ -520,7 +528,9 @@
       "colorChrome": 0.2,
       "colorChromeBlue": 0.25,
       "vignetteStrength": 0.12,
-      "vignetteFeather": 0.75
+      "vignetteFeather": 0.75,
+      "dynamicRange": 0.82,
+      "opticalDepthFalloff": 0.08
     },
     "grain": {
       "amount": 0.16,
@@ -626,7 +636,9 @@
       "colorChrome": 0.0,
       "colorChromeBlue": 0.0,
       "vignetteStrength": 0.24,
-      "vignetteFeather": 0.62
+      "vignetteFeather": 0.62,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.32,
@@ -732,7 +744,9 @@
       "colorChrome": 0.2,
       "colorChromeBlue": 0.15,
       "vignetteStrength": 0.24,
-      "vignetteFeather": 0.6
+      "vignetteFeather": 0.6,
+      "dynamicRange": 0.62,
+      "opticalDepthFalloff": 0.2
     },
     "grain": {
       "amount": 0.1,
@@ -838,7 +852,9 @@
       "colorChrome": 0.3,
       "colorChromeBlue": 0.25,
       "vignetteStrength": 0.26,
-      "vignetteFeather": 0.58
+      "vignetteFeather": 0.58,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.1,
@@ -944,7 +960,9 @@
       "colorChrome": 0.12,
       "colorChromeBlue": 0.1,
       "vignetteStrength": 0.2,
-      "vignetteFeather": 0.66
+      "vignetteFeather": 0.66,
+      "dynamicRange": 0.68,
+      "opticalDepthFalloff": 0.22
     },
     "grain": {
       "amount": 0.08,
@@ -1050,7 +1068,9 @@
       "colorChrome": 0.0,
       "colorChromeBlue": 0.0,
       "vignetteStrength": 0.32,
-      "vignetteFeather": 0.55
+      "vignetteFeather": 0.55,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.22,
@@ -1156,7 +1176,9 @@
       "colorChrome": 0.24,
       "colorChromeBlue": 0.18,
       "vignetteStrength": 0.26,
-      "vignetteFeather": 0.6
+      "vignetteFeather": 0.6,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.12,
@@ -1262,7 +1284,9 @@
       "colorChrome": 0.26,
       "colorChromeBlue": 0.15,
       "vignetteStrength": 0.28,
-      "vignetteFeather": 0.58
+      "vignetteFeather": 0.58,
+      "dynamicRange": 0.58,
+      "opticalDepthFalloff": 0.22
     },
     "grain": {
       "amount": 0.14,
@@ -1368,7 +1392,9 @@
       "colorChrome": 0.35,
       "colorChromeBlue": 0.25,
       "vignetteStrength": 0.34,
-      "vignetteFeather": 0.5
+      "vignetteFeather": 0.5,
+      "dynamicRange": 0.24,
+      "opticalDepthFalloff": 0.08
     },
     "grain": {
       "amount": 0.26,
@@ -1474,7 +1500,9 @@
       "colorChrome": 0.2,
       "colorChromeBlue": 0.15,
       "vignetteStrength": 0.22,
-      "vignetteFeather": 0.65
+      "vignetteFeather": 0.65,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.3,
@@ -1580,7 +1608,9 @@
       "colorChrome": 0.0,
       "colorChromeBlue": 0.0,
       "vignetteStrength": 0.4,
-      "vignetteFeather": 0.48
+      "vignetteFeather": 0.48,
+      "dynamicRange": 0.18,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.68,
@@ -1686,7 +1716,9 @@
       "colorChrome": 0.25,
       "colorChromeBlue": 0.2,
       "vignetteStrength": 0.3,
-      "vignetteFeather": 0.52
+      "vignetteFeather": 0.52,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.32,
@@ -1792,7 +1824,9 @@
       "colorChrome": 0.0,
       "colorChromeBlue": 0.0,
       "vignetteStrength": 0.26,
-      "vignetteFeather": 0.58
+      "vignetteFeather": 0.58,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.2,
@@ -1898,7 +1932,9 @@
       "colorChrome": 0.1,
       "colorChromeBlue": 0.1,
       "vignetteStrength": 0.1,
-      "vignetteFeather": 0.75
+      "vignetteFeather": 0.75,
+      "dynamicRange": 0.85,
+      "opticalDepthFalloff": 0.05
     },
     "grain": {
       "amount": 0.1,
@@ -2004,7 +2040,9 @@
       "colorChrome": 0.18,
       "colorChromeBlue": 0.18,
       "vignetteStrength": 0.16,
-      "vignetteFeather": 0.68
+      "vignetteFeather": 0.68,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.12,
@@ -2110,7 +2148,9 @@
       "colorChrome": 0.15,
       "colorChromeBlue": 0.15,
       "vignetteStrength": 0.16,
-      "vignetteFeather": 0.7
+      "vignetteFeather": 0.7,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.24,
@@ -2216,7 +2256,9 @@
       "colorChrome": 0.18,
       "colorChromeBlue": 0.1,
       "vignetteStrength": 0.15,
-      "vignetteFeather": 0.72
+      "vignetteFeather": 0.72,
+      "dynamicRange": 0.72,
+      "opticalDepthFalloff": 0.14
     },
     "grain": {
       "amount": 0.28,
@@ -2322,7 +2364,9 @@
       "colorChrome": 0.22,
       "colorChromeBlue": 0.14,
       "vignetteStrength": 0.18,
-      "vignetteFeather": 0.66
+      "vignetteFeather": 0.66,
+      "dynamicRange": 0.68,
+      "opticalDepthFalloff": 0.16
     },
     "grain": {
       "amount": 0.4,
@@ -2428,7 +2472,9 @@
       "colorChrome": 0.25,
       "colorChromeBlue": 0.1,
       "vignetteStrength": 0.22,
-      "vignetteFeather": 0.62
+      "vignetteFeather": 0.62,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.38,
@@ -2534,7 +2580,9 @@
       "colorChrome": 0.26,
       "colorChromeBlue": 0.22,
       "vignetteStrength": 0.22,
-      "vignetteFeather": 0.6
+      "vignetteFeather": 0.6,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.46,
@@ -2640,7 +2688,9 @@
       "colorChrome": 0.4,
       "colorChromeBlue": 0.38,
       "vignetteStrength": 0.18,
-      "vignetteFeather": 0.64
+      "vignetteFeather": 0.64,
+      "dynamicRange": 0.34,
+      "opticalDepthFalloff": 0.08
     },
     "grain": {
       "amount": 0.1,
@@ -2746,12 +2796,770 @@
       "colorChrome": 0.0,
       "colorChromeBlue": 0.0,
       "vignetteStrength": 0.26,
-      "vignetteFeather": 0.6
+      "vignetteFeather": 0.6,
+      "dynamicRange": 0.48,
+      "opticalDepthFalloff": 0.1
     },
     "grain": {
       "amount": 0.48,
       "size": 1.65,
       "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_m9_ccd",
+    "brand": "LEICA",
+    "name": "Leica M9 (Kodak CCD)",
+    "subtitle": "Cảm biến CCD Kodak huyền thoại: màu dày sâu, đỏ ruby & xanh cobalt đặc trưng, tương phản giàu khối",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.07,
+      -0.04,
+      -0.03,
+      -0.01,
+      1.01,
+      0.0,
+      -0.02,
+      -0.01,
+      1.03
+    ],
+    "hslBands": [
+      {
+        "hueShift": -3.0,
+        "satShift": 0.22,
+        "lumShift": -0.09
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.08,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.06,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": 3.0,
+        "satShift": -0.06,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.04,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -5.0,
+        "satShift": 0.2,
+        "lumShift": -0.1
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.06,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.14,
+        "lumShift": -0.06
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.28,
+      "highlightTone": 0.4,
+      "shadowTone": 1.3,
+      "blacksLift": 0.004,
+      "filmicShoulder": 0.32,
+      "filmicToe": 0.56,
+      "shadowTint": [
+        -0.008,
+        0.002,
+        0.014
+      ],
+      "highlightTint": [
+        0.022,
+        0.012,
+        -0.012
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.04,
+      "tintShift": 0.02,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.46,
+      "clarityRadius": 26.0,
+      "bloomStrength": 0.07,
+      "halationStrength": 0.04,
+      "colorDensity": 0.46,
+      "colorChrome": 0.34,
+      "colorChromeBlue": 0.28,
+      "vignetteStrength": 0.26,
+      "vignetteFeather": 0.58,
+      "dynamicRange": 0.26,
+      "opticalDepthFalloff": 0.26
+    },
+    "grain": {
+      "amount": 0.16,
+      "size": 1.15,
+      "isoSensitivity": 0.25
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_m10_maestro",
+    "brand": "LEICA",
+    "name": "Leica M10 (Maestro II)",
+    "subtitle": "Chất màu full-frame CMOS thanh lịch, da tự nhiên ấm dịu, bóng sâu sạch và Leica 3D Pop",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.03,
+      -0.02,
+      -0.01,
+      0.0,
+      1.0,
+      0.0,
+      -0.01,
+      0.01,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": -2.0,
+        "satShift": 0.12,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 1.0,
+        "satShift": 0.04,
+        "lumShift": 0.03
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": -0.04,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.08,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.04,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.08,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.02,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.06,
+        "lumShift": -0.03
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.18,
+      "highlightTone": -0.3,
+      "shadowTone": 0.6,
+      "blacksLift": 0.008,
+      "filmicShoulder": 0.54,
+      "filmicToe": 0.36,
+      "shadowTint": [
+        -0.006,
+        0.004,
+        0.012
+      ],
+      "highlightTint": [
+        0.018,
+        0.012,
+        -0.008
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.02,
+      "tintShift": 0.01,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.44,
+      "clarityRadius": 28.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.02,
+      "colorDensity": 0.32,
+      "colorChrome": 0.22,
+      "colorChromeBlue": 0.18,
+      "vignetteStrength": 0.2,
+      "vignetteFeather": 0.64,
+      "dynamicRange": 0.64,
+      "opticalDepthFalloff": 0.24
+    },
+    "grain": {
+      "amount": 0.09,
+      "size": 1.05,
+      "isoSensitivity": 0.15
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_m11_bsi",
+    "brand": "LEICA",
+    "name": "Leica M11 (60MP BSI)",
+    "subtitle": "Dải tương phản động 15-stop cực rộng, độ trong trẻo chuẩn APO-Summicron, highlight mịn sáng",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.02,
+      -0.01,
+      -0.01,
+      0.0,
+      1.01,
+      -0.01,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": -1.0,
+        "satShift": 0.1,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.04,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.0,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.02,
+        "lumShift": -0.01
+      },
+      {
+        "hueShift": 1.0,
+        "satShift": 0.04,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.08,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": -0.01
+      },
+      {
+        "hueShift": -1.0,
+        "satShift": 0.06,
+        "lumShift": -0.02
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.14,
+      "highlightTone": -0.8,
+      "shadowTone": -0.3,
+      "blacksLift": 0.006,
+      "filmicShoulder": 0.72,
+      "filmicToe": 0.24,
+      "shadowTint": [
+        -0.004,
+        0.004,
+        0.008
+      ],
+      "highlightTint": [
+        0.008,
+        0.008,
+        0.004
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.01,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.48,
+      "clarityRadius": 24.0,
+      "bloomStrength": 0.04,
+      "halationStrength": 0.01,
+      "colorDensity": 0.26,
+      "colorChrome": 0.18,
+      "colorChromeBlue": 0.18,
+      "vignetteStrength": 0.14,
+      "vignetteFeather": 0.72,
+      "dynamicRange": 0.82,
+      "opticalDepthFalloff": 0.22
+    },
+    "grain": {
+      "amount": 0.04,
+      "size": 0.95,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "hasselblad_hncs_x2d",
+    "brand": "HASSELBLAD",
+    "name": "HNCS Natural (X2D 100C)",
+    "subtitle": "Chuẩn màu Medium Format 16-bit: cực kỳ trong trẻo, chuyển sắc siêu mượt, DR 15-stop và da tự nhiên",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.01,
+      0.0,
+      -0.01,
+      0.01,
+      1.0,
+      -0.01,
+      0.0,
+      0.01,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": 1.0,
+        "satShift": 0.06,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": 1.0,
+        "satShift": 0.04,
+        "lumShift": 0.05
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.02,
+        "lumShift": 0.03
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": 0.04,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.06,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.08,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 1.0,
+        "satShift": 0.04,
+        "lumShift": 0.01
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.1,
+      "highlightTone": -1.0,
+      "shadowTone": -0.5,
+      "blacksLift": 0.008,
+      "filmicShoulder": 0.8,
+      "filmicToe": 0.2,
+      "shadowTint": [
+        -0.003,
+        0.004,
+        0.006
+      ],
+      "highlightTint": [
+        0.01,
+        0.008,
+        -0.002
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.02,
+      "tintShift": 0.01,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.36,
+      "clarityRadius": 28.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.01,
+      "colorDensity": 0.22,
+      "colorChrome": 0.14,
+      "colorChromeBlue": 0.16,
+      "vignetteStrength": 0.1,
+      "vignetteFeather": 0.78,
+      "dynamicRange": 0.9,
+      "opticalDepthFalloff": 0.32
+    },
+    "grain": {
+      "amount": 0.03,
+      "size": 0.9,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "hasselblad_portrait_907x",
+    "brand": "HASSELBLAD",
+    "name": "Hasselblad Portrait (907X)",
+    "subtitle": "Chân dung Medium Format: da hồng hào sáng trong, trường ảnh chuyển mượt và ánh sáng dịu nịnh mắt",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.02,
+      0.01,
+      -0.03,
+      0.01,
+      0.99,
+      0.0,
+      0.0,
+      0.01,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": 3.0,
+        "satShift": 0.02,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.02,
+        "lumShift": 0.07
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": -0.04,
+        "lumShift": 0.03
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.06,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.02,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.02,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.04,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.02,
+        "lumShift": 0.02
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.06,
+      "highlightTone": -1.1,
+      "shadowTone": -0.6,
+      "blacksLift": 0.014,
+      "filmicShoulder": 0.82,
+      "filmicToe": 0.18,
+      "shadowTint": [
+        0.004,
+        0.006,
+        0.004
+      ],
+      "highlightTint": [
+        0.018,
+        0.012,
+        -0.004
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.06,
+      "tintShift": 0.03,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.24,
+      "clarityRadius": 30.0,
+      "bloomStrength": 0.14,
+      "halationStrength": 0.03,
+      "colorDensity": 0.16,
+      "colorChrome": 0.1,
+      "colorChromeBlue": 0.1,
+      "vignetteStrength": 0.12,
+      "vignetteFeather": 0.78,
+      "dynamicRange": 0.88,
+      "opticalDepthFalloff": 0.4
+    },
+    "grain": {
+      "amount": 0.04,
+      "size": 0.95,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "hasselblad_nordic_clear",
+    "brand": "HASSELBLAD",
+    "name": "Nordic Clear (Thụy Điển)",
+    "subtitle": "Trong veo tinh khiết kiểu Bắc Âu: nền trắng sạch, xanh thông & trời sâu mượt, độ khối sắc nét",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      0.99,
+      0.0,
+      0.01,
+      0.0,
+      1.0,
+      0.0,
+      -0.01,
+      0.01,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.04,
+        "lumShift": -0.01
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": -0.04,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 10.0,
+        "satShift": 0.06,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": 0.1,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.12,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.16,
+      "highlightTone": -0.7,
+      "shadowTone": -0.2,
+      "blacksLift": 0.006,
+      "filmicShoulder": 0.76,
+      "filmicToe": 0.26,
+      "shadowTint": [
+        -0.008,
+        0.004,
+        0.014
+      ],
+      "highlightTint": [
+        -0.004,
+        0.004,
+        0.01
+      ]
+    },
+    "wbShift": {
+      "tempShift": -0.04,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.42,
+      "clarityRadius": 26.0,
+      "bloomStrength": 0.05,
+      "halationStrength": 0.0,
+      "colorDensity": 0.28,
+      "colorChrome": 0.16,
+      "colorChromeBlue": 0.26,
+      "vignetteStrength": 0.12,
+      "vignetteFeather": 0.74,
+      "dynamicRange": 0.86,
+      "opticalDepthFalloff": 0.28
+    },
+    "grain": {
+      "amount": 0.04,
+      "size": 0.9,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "hasselblad_xpan_editorial",
+    "brand": "HASSELBLAD",
+    "name": "Hasselblad XPan Cinema",
+    "subtitle": "Chất phim điện ảnh Medium Format: tương phản sâu thanh lịch, bầu trời xanh bạc, hạt siêu mịn",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.02,
+      0.0,
+      -0.02,
+      0.0,
+      0.99,
+      0.01,
+      -0.01,
+      0.02,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": 2.0,
+        "satShift": 0.08,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": 1.0,
+        "satShift": 0.06,
+        "lumShift": 0.03
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": -0.02,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": 10.0,
+        "satShift": -0.1,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 5.0,
+        "satShift": 0.06,
+        "lumShift": -0.01
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.06,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.04,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 1.0,
+        "satShift": 0.02,
+        "lumShift": -0.01
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.22,
+      "highlightTone": -0.4,
+      "shadowTone": 0.6,
+      "blacksLift": 0.01,
+      "filmicShoulder": 0.64,
+      "filmicToe": 0.36,
+      "shadowTint": [
+        -0.01,
+        0.006,
+        0.016
+      ],
+      "highlightTint": [
+        0.02,
+        0.014,
+        -0.008
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.03,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.38,
+      "clarityRadius": 26.0,
+      "bloomStrength": 0.1,
+      "halationStrength": 0.06,
+      "colorDensity": 0.28,
+      "colorChrome": 0.22,
+      "colorChromeBlue": 0.22,
+      "vignetteStrength": 0.18,
+      "vignetteFeather": 0.68,
+      "dynamicRange": 0.74,
+      "opticalDepthFalloff": 0.3
+    },
+    "grain": {
+      "amount": 0.14,
+      "size": 1.05,
+      "isoSensitivity": 0.15
     },
     "lutAssetPath": null
   }
