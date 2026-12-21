@@ -69,8 +69,8 @@ void main() {
     if (uVignetteStrength > 0.001) {
         vec2 centered = (vTexCoord - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
         float dist = length(centered);
-        float vig = smoothstep(0.42, 0.42 + max(uVignetteFeather, 0.15) * 0.85, dist);
-        color *= mix(1.0, 1.0 - uVignetteStrength * 0.75, vig);
+        float vig = smoothstep(0.56, 0.56 + max(uVignetteFeather, 0.25) * 0.85, dist);
+        color *= mix(1.0, 1.0 - uVignetteStrength * 0.38, vig);
     }
 
     // 4. Encode Linear -> Display sRGB

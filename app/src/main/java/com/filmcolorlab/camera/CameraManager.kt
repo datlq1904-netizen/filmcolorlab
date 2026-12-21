@@ -14,6 +14,7 @@ import android.hardware.SensorManager
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.params.RggbChannelVector
 import android.util.Size
+import android.view.OrientationEventListener
 import android.view.Surface
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2CameraControl
@@ -44,6 +45,7 @@ import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 class CameraManager(private val context: Context) : SensorEventListener {
 
@@ -59,6 +61,10 @@ class CameraManager(private val context: Context) : SensorEventListener {
     private val _isPhoneFlat = MutableStateFlow(false)
     val isPhoneFlat: StateFlow<Boolean> = _isPhoneFlat
 
+    // Smooth UI rotation angle (0f, 90f, -90f, 180f) so camera icons, labels & horizon stay upright in landscape
+    private val _uiRotationDegrees = MutableStateFlow(0f)
+    val uiRotationDegrees: StateFlow<Float> = _uiRotationDegrees
+
     private val _sceneDr = MutableStateFlow(SceneDrAnalysis())
     val sceneDr: StateFlow<SceneDrAnalysis> = _sceneDr
 
@@ -66,15 +72,42 @@ class CameraManager(private val context: Context) : SensorEventListener {
     private var filteredAy = 9.8f
     private var filteredAz = 0f
     private var frameThrottle = 0
+    @Volatile private var currentTargetRotation: Int = Surface.ROTATION_0
+
+    private val orientationListener = object : OrientationEventListener(context) {
+        override fun onOrientationChanged(orientation: Int) {
+            if (orientation == ORIENTATION_UNKNOWN) return
+            val rotation = when (orientation) {
+                in 45..134 -> Surface.ROTATION_270   // Landscape right
+                in 135..224 -> Surface.ROTATION_180  // Portrait upside down
+                in 225..314 -> Surface.ROTATION_90   // Landscape left
+                else -> Surface.ROTATION_0           // Portrait
+            }
+            if (rotation != currentTargetRotation) {
+                currentTargetRotation = rotation
+                imageCapture?.targetRotation = rotation
+                _uiRotationDegrees.value = when (rotation) {
+                    Surface.ROTATION_90 -> 90f    // Landscape left (top of phone on left)
+                    Surface.ROTATION_270 -> -90f  // Landscape right (top of phone on right)
+                    Surface.ROTATION_180 -> 180f  // Upside-down portrait
+                    else -> 0f                    // Portrait upright
+                }
+            }
+        }
+    }
 
     fun startSensors() {
         val gravity = sensorManager.getDefaultSensor(Sensor.TYPE_GRAVITY)
             ?: sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
         gravity?.let { sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME) }
+        if (orientationListener.canDetectOrientation()) {
+            orientationListener.enable()
+        }
     }
 
     fun stopSensors() {
         sensorManager.unregisterListener(this)
+        orientationListener.disable()
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -88,12 +121,12 @@ class CameraManager(private val context: Context) : SensorEventListener {
             _isPhoneFlat.value = flat
             if (!flat) {
                 val rawDeg = Math.toDegrees(atan2(filteredAx.toDouble(), filteredAy.toDouble())).toFloat()
-                val normalized = when {
-                    rawDeg > 90f -> rawDeg - 180f
-                    rawDeg < -90f -> rawDeg + 180f
-                    else -> rawDeg
-                }
-                _horizonRollDegrees.value = normalized
+                // Snap to nearest 90° cardinal axis (0, ±90, ±180) so level is 0.0° in BOTH portrait and landscape!
+                val nearestCardinal = (rawDeg / 90f).roundToInt() * 90f
+                var relativeRoll = rawDeg - nearestCardinal
+                if (relativeRoll > 180f) relativeRoll -= 360f
+                if (relativeRoll < -180f) relativeRoll += 360f
+                _horizonRollDegrees.value = relativeRoll.coerceIn(-45f, 45f)
             }
         }
     }
@@ -141,6 +174,7 @@ class CameraManager(private val context: Context) : SensorEventListener {
             imageCapture = ImageCapture.Builder()
                 .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
                 .setJpegQuality(98)
+                .setTargetRotation(currentTargetRotation)
                 .setResolutionSelector(captureResSelector)
                 .build()
 
@@ -234,6 +268,7 @@ class CameraManager(private val context: Context) : SensorEventListener {
     @SuppressLint("UnsafeOptInUsageError")
     fun captureHighResBitmap(onCaptured: (Bitmap) -> Unit, onError: (Throwable) -> Unit) {
         val cap = imageCapture ?: return onError(IllegalStateException("Camera not bound"))
+        cap.targetRotation = currentTargetRotation
         cap.takePicture(cameraExecutor, object : ImageCapture.OnImageCapturedCallback() {
             override fun onCaptureSuccess(image: ImageProxy) {
                 try {

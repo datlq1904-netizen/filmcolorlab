@@ -8,6 +8,8 @@ import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -29,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -96,6 +99,12 @@ fun CameraScreen(
     val imageProcessor = remember { ImageProcessor(context, isCameraOesMode = true) }
     val horizonRoll by cameraManager.horizonRollDegrees.collectAsState()
     val isPhoneFlat by cameraManager.isPhoneFlat.collectAsState()
+    val rawUiRotation by cameraManager.uiRotationDegrees.collectAsState()
+    val uiRotation by animateFloatAsState(
+        targetValue = rawUiRotation,
+        animationSpec = tween(durationMillis = 260),
+        label = "cameraUiRotation"
+    )
     val sceneDr by cameraManager.sceneDr.collectAsState()
 
     val liveLutPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -166,6 +175,7 @@ fun CameraScreen(
             ) {
                 Box(
                     modifier = Modifier
+                        .graphicsLayer { rotationZ = uiRotation }
                         .background(ObsidianBg, RoundedCornerShape(3.dp))
                         .border(1.dp, KodakAmber.copy(alpha = 0.6f), RoundedCornerShape(3.dp))
                         .padding(horizontal = 6.dp, vertical = 3.dp)
@@ -180,11 +190,13 @@ fun CameraScreen(
                 }
                 VintageSwitchButton(
                     label = "DR",
+                    rotationDegrees = uiRotation,
                     active = manualSettings.autoMatchLighting,
                     onClick = { manualSettings = manualSettings.copy(autoMatchLighting = !manualSettings.autoMatchLighting) }
                 )
                 VintageSwitchButton(
                     label = "AE-L",
+                    rotationDegrees = uiRotation,
                     active = manualSettings.aeLocked,
                     activeColor = LeicaRed,
                     onClick = { manualSettings = manualSettings.copy(aeLocked = !manualSettings.aeLocked) }
@@ -197,18 +209,21 @@ fun CameraScreen(
             ) {
                 VintageSwitchButton(
                     label = "EDIT",
+                    rotationDegrees = uiRotation,
                     active = false,
                     activeColor = KodakAmber,
                     onClick = { onOpenEditor(null) }
                 )
                 VintageSwitchButton(
                     label = "LUT",
+                    rotationDegrees = uiRotation,
                     active = activeProfile.customLutUri != null,
                     activeColor = FujiEmerald,
                     onClick = { liveLutPicker.launch(arrayOf("*/*")) }
                 )
                 VintageSwitchButton(
                     label = "RECIPE",
+                    rotationDegrees = uiRotation,
                     active = showFujiRecipeDrawer,
                     activeColor = FujiEmerald,
                     onClick = {
@@ -218,6 +233,7 @@ fun CameraScreen(
                 )
                 VintageSwitchButton(
                     label = "M-PRO",
+                    rotationDegrees = uiRotation,
                     active = showProDrawer,
                     onClick = {
                         showProDrawer = !showProDrawer
@@ -299,11 +315,12 @@ fun CameraScreen(
                 drawLine(c, Offset(size.width, size.height), Offset(size.width, size.height - corner), stroke)
             }
 
-            // Engraved Brass Film Stock Nameplate (Top Left)
+            // Engraved Brass Film Stock Nameplate (Top Left, rotates smoothly in landscape)
             Column(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(10.dp)
+                    .graphicsLayer { rotationZ = uiRotation }
                     .background(Color(0xBF11100F), RoundedCornerShape(4.dp))
                     .border(0.8.dp, KodakAmber.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
                     .padding(horizontal = 9.dp, vertical = 5.dp)
@@ -334,12 +351,13 @@ fun CameraScreen(
                 }
             }
 
-            // Live RGB Histogram (Top Right)
+            // Live RGB Histogram (Top Right, rotates smoothly in landscape)
             LiveRgbHistogram(
                 analysis = sceneDr,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(10.dp)
+                    .graphicsLayer { rotationZ = uiRotation }
                     .width(96.dp)
                     .height(44.dp)
             )
@@ -348,6 +366,7 @@ fun CameraScreen(
             HorizonLevelIndicator(
                 rollDegrees = horizonRoll,
                 isPhoneFlat = isPhoneFlat,
+                uiRotationDegrees = uiRotation,
                 modifier = Modifier
                     .align(Alignment.Center)
                     .width(170.dp)
@@ -598,10 +617,11 @@ fun CameraScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Last Captured Photo Thumbnail (Opens Lightbox Viewer or Phone Gallery)
+            // Last Captured Photo Thumbnail (Rotates upright in landscape)
             Box(
                 modifier = Modifier
                     .size(48.dp)
+                    .graphicsLayer { rotationZ = uiRotation }
                     .clip(CircleShape)
                     .background(CameraSurface)
                     .border(1.5.dp, if (lastCapturedThumb != null) KodakAmber else VintageBorder, CircleShape)
@@ -709,9 +729,10 @@ fun CameraScreen(
                 )
             }
 
-            // Engraved Reset Button
+            // Engraved Reset Button (Rotates upright in landscape)
             Box(
                 modifier = Modifier
+                    .graphicsLayer { rotationZ = uiRotation }
                     .clip(RoundedCornerShape(4.dp))
                     .background(CameraSurface)
                     .border(1.dp, VintageBorder, RoundedCornerShape(4.dp))
@@ -807,10 +828,12 @@ private fun VintageSwitchButton(
     label: String,
     active: Boolean,
     activeColor: Color = KodakAmber,
+    rotationDegrees: Float = 0f,
     onClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
+            .graphicsLayer { rotationZ = rotationDegrees }
             .clip(RoundedCornerShape(4.dp))
             .background(if (active) activeColor.copy(alpha = 0.2f) else ObsidianBg)
             .border(1.dp, if (active) activeColor else VintageBorder, RoundedCornerShape(4.dp))

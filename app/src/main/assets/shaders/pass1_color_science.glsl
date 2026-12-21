@@ -168,13 +168,13 @@ vec3 filmicToneCurve(vec3 x) {
     float shoulder = clamp(uFilmicShoulder, 0.0, 1.0);
     float toe = clamp(uFilmicToe, 0.0, 1.0);
     float a = 2.51;
-    float b = 0.03 + (1.0 - toe) * 0.04;
+    float b = 0.06 + (1.0 - toe) * 0.05;
     float c = 2.43;
-    float d = 0.59 + shoulder * 0.28;
-    float e = 0.14 + toe * 0.08;
+    float d = 0.54 + shoulder * 0.22;
+    float e = 0.10 + toe * 0.04;
 
-    // Pre-gain keeps middle gray (0.18) bright and natural while compressing upper highlights smoothly
-    float preGain = 1.18 + shoulder * 0.22;
+    // Pre-gain keeps midtones & skin tones airy and luminous while rolling off highlights smoothly
+    float preGain = 1.32 + shoulder * 0.22;
     vec3 num = filmicRaw(x * preGain, a, b, c, d, e);
     vec3 whiteScale = max(filmicRaw(vec3(preGain), a, b, c, d, e), vec3(1e-4));
     return clamp(num / whiteScale, 0.0, 1.0);
@@ -210,8 +210,8 @@ void main() {
     vec3 linear = srgbToLinear(rawSrgb);
     vec3 origLinear = linear;
 
-    // 1. Exposure (in linear light stops)
-    linear *= exp2(uExposureEv);
+    // 1. Exposure with +0.28 EV luminous film metering (keeps faces & midtones bright and flattering)
+    linear *= exp2(uExposureEv + 0.28);
 
     // 2. White Balance (Kelvin warmth + Tint + Fuji R/B shift)
     vec3 wbGain = vec3(
@@ -230,10 +230,10 @@ void main() {
     float highlightMask = smoothstep(0.45, 1.0, luma);
 
     // Combine user sliders with Fuji Highlight/Shadow Tone (-2..+4)
-    float shadowAdj = uShadows - (uShadowTone * 0.08);
+    float shadowAdj = uShadows - (uShadowTone * 0.042);
     float highlightAdj = uHighlights + (uHighlightTone * 0.06);
 
-    linear *= (1.0 + shadowAdj * 0.55 * shadowMask);
+    linear *= (1.0 + shadowAdj * 0.38 * shadowMask);
     linear *= (1.0 + highlightAdj * 0.45 * highlightMask);
     linear += vec3(uBlacks * 0.05) * shadowMask;
     linear *= (1.0 + uWhites * 0.25 * smoothstep(0.7, 1.2, luma));
@@ -241,11 +241,11 @@ void main() {
     // 5. Filmic Tone Curve (soft highlight roll-off, no hard clipping)
     vec3 filmic = filmicToneCurve(max(linear, vec3(0.0)));
     // Blend gentle filmic roll-off while preserving linear midtone integrity
-    linear = mix(clamp(linear, 0.0, 1.0), filmic, 0.52);
+    linear = mix(clamp(linear, 0.0, 1.0), filmic, 0.42);
 
     // 6. Contrast pivot around 18% middle gray
-    float contrastFactor = 1.0 + uContrast * 0.6;
-    linear = max((linear - 0.18) * contrastFactor + 0.18, vec3(0.0));
+    float contrastFactor = 1.0 + uContrast * 0.48;
+    linear = max((linear - 0.14) * contrastFactor + 0.14, vec3(0.0));
 
     // 6b. Optical Split-Toning (Shadow/Highlight color shift for Cross Process, Classic Chrome, Portra)
     float postLuma = luminance(linear);
@@ -274,9 +274,9 @@ void main() {
         float blueHueMask = 1.0 - smoothstep(0.0, 0.14, abs(hsl.x - 0.60));
 
         float darken = richColorMask * (
-            uColorDensity * 0.16 +
-            uColorChrome * 0.18 * warmHueMask +
-            uColorChromeBlue * 0.20 * blueHueMask
+            uColorDensity * 0.08 +
+            uColorChrome * 0.10 * warmHueMask +
+            uColorChromeBlue * 0.12 * blueHueMask
         );
         hsl.z = clamp(hsl.z * (1.0 - darken), 0.0, 1.0);
         graded = hslToRgb(hsl);
