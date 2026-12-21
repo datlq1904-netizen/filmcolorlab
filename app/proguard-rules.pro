@@ -1,0 +1,3 @@
+-keepattributes *Annotation*, InnerClasses
+-keep class com.filmcolorlab.model.** { *; }
+-keepclassmembers class com.filmcolorlab.model.** { *; }

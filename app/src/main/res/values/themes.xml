@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.FilmColorLab" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#FF0B0B0D</item>
+        <item name="android:navigationBarColor">#FF0B0B0D</item>
+        <item name="android:windowBackground">#FF0B0B0D</item>
+    </style>
+</resources>

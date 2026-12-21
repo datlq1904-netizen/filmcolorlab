@@ -1,0 +1,2758 @@
+[
+  {
+    "id": "fuji_classic_chrome",
+    "brand": "FUJIFILM",
+    "name": "Classic Chrome",
+    "subtitle": "Saturation thấp tông đỏ/xanh lá, shadow sâu hơi lạnh, highlight ấm nhẹ, S-curve mềm vùng tối",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      0.96,
+      0.05,
+      -0.01,
+      0.02,
+      0.93,
+      0.05,
+      -0.02,
+      0.06,
+      0.96
+    ],
+    "hslBands": [
+      {
+        "hueShift": 4.0,
+        "satShift": -0.24,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.1,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": -0.18,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 12.0,
+        "satShift": -0.34,
+        "lumShift": -0.08
+      },
+      {
+        "hueShift": 6.0,
+        "satShift": -0.12,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": -0.14,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.2,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.18,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.18,
+      "highlightTone": -0.5,
+      "shadowTone": 1.5,
+      "blacksLift": 0.012,
+      "filmicShoulder": 0.38,
+      "filmicToe": 0.46,
+      "shadowTint": [
+        -0.02,
+        0.005,
+        0.035
+      ],
+      "highlightTint": [
+        0.03,
+        0.015,
+        -0.015
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.05,
+      "tintShift": -0.02,
+      "fujiRed": 2,
+      "fujiBlue": -2
+    },
+    "optics": {
+      "microContrast": 0.16,
+      "clarityRadius": 22.0,
+      "bloomStrength": 0.08,
+      "halationStrength": 0.04,
+      "colorDensity": 0.24,
+      "colorChrome": 0.45,
+      "colorChromeBlue": 0.3,
+      "vignetteStrength": 0.18,
+      "vignetteFeather": 0.65
+    },
+    "grain": {
+      "amount": 0.22,
+      "size": 1.25,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "fuji_classic_negative",
+    "brand": "FUJIFILM",
+    "name": "Classic Negative",
+    "subtitle": "Tương phản cao, xanh lá đẩy về teal/cyan, da cam ấm, shadow nén mạnh",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.05,
+      -0.03,
+      -0.02,
+      -0.02,
+      0.96,
+      0.06,
+      0.01,
+      0.07,
+      0.92
+    ],
+    "hslBands": [
+      {
+        "hueShift": 8.0,
+        "satShift": 0.08,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.08,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": -8.0,
+        "satShift": -0.12,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 26.0,
+        "satShift": -0.24,
+        "lumShift": -0.1
+      },
+      {
+        "hueShift": 10.0,
+        "satShift": 0.06,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": -8.0,
+        "satShift": -0.12,
+        "lumShift": -0.08
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.15,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 6.0,
+        "satShift": -0.1,
+        "lumShift": -0.02
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.32,
+      "highlightTone": 1.0,
+      "shadowTone": 2.2,
+      "blacksLift": 0.008,
+      "filmicShoulder": 0.26,
+      "filmicToe": 0.66,
+      "shadowTint": [
+        -0.02,
+        0.01,
+        0.02
+      ],
+      "highlightTint": [
+        0.035,
+        0.01,
+        -0.02
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.08,
+      "tintShift": 0.03,
+      "fujiRed": 3,
+      "fujiBlue": -3
+    },
+    "optics": {
+      "microContrast": 0.24,
+      "clarityRadius": 24.0,
+      "bloomStrength": 0.1,
+      "halationStrength": 0.08,
+      "colorDensity": 0.3,
+      "colorChrome": 0.6,
+      "colorChromeBlue": 0.35,
+      "vignetteStrength": 0.22,
+      "vignetteFeather": 0.6
+    },
+    "grain": {
+      "amount": 0.34,
+      "size": 1.45,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "fuji_provia",
+    "brand": "FUJIFILM",
+    "name": "PROVIA / Standard",
+    "subtitle": "Cân bằng tự nhiên chuẩn mực, chuyển sắc trung thực, độ tương phản hài hòa",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.01,
+      -0.01,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.01,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.04,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.04,
+        "lumShift": -0.01
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.03,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.05,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.12,
+      "highlightTone": 0.0,
+      "shadowTone": 0.0,
+      "blacksLift": 0.006,
+      "filmicShoulder": 0.45,
+      "filmicToe": 0.38,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.14,
+      "clarityRadius": 24.0,
+      "bloomStrength": 0.05,
+      "halationStrength": 0.02,
+      "colorDensity": 0.16,
+      "colorChrome": 0.15,
+      "colorChromeBlue": 0.15,
+      "vignetteStrength": 0.12,
+      "vignetteFeather": 0.7
+    },
+    "grain": {
+      "amount": 0.1,
+      "size": 1.1,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "fuji_velvia",
+    "brand": "FUJIFILM",
+    "name": "Velvia / Vivid",
+    "subtitle": "Đẩy mạnh saturation xanh lá/xanh dương, tương phản cao rực rỡ cho phong cảnh",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.09,
+      -0.05,
+      -0.04,
+      -0.03,
+      1.08,
+      -0.05,
+      -0.02,
+      -0.03,
+      1.05
+    ],
+    "hslBands": [
+      {
+        "hueShift": -2.0,
+        "satShift": 0.24,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.16,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.22,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.34,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.28,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.34,
+        "lumShift": -0.1
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": 0.22,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.26,
+        "lumShift": -0.04
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.34,
+      "highlightTone": 1.0,
+      "shadowTone": 1.5,
+      "blacksLift": 0.002,
+      "filmicShoulder": 0.28,
+      "filmicToe": 0.58,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.02,
+      "tintShift": 0.03,
+      "fujiRed": 1,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.24,
+      "clarityRadius": 22.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.03,
+      "colorDensity": 0.38,
+      "colorChrome": 0.5,
+      "colorChromeBlue": 0.55,
+      "vignetteStrength": 0.2,
+      "vignetteFeather": 0.6
+    },
+    "grain": {
+      "amount": 0.12,
+      "size": 1.05,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "fuji_eterna_cinema",
+    "brand": "FUJIFILM",
+    "name": "ETERNA Cinema",
+    "subtitle": "Dynamic range phẳng, shadow nhấc nhẹ (lifted blacks), highlight roll-off cực mượt",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      0.93,
+      0.05,
+      0.02,
+      0.02,
+      0.95,
+      0.03,
+      0.02,
+      0.05,
+      0.93
+    ],
+    "hslBands": [
+      {
+        "hueShift": 2.0,
+        "satShift": -0.24,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.18,
+        "lumShift": 0.03
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": -0.22,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 8.0,
+        "satShift": -0.28,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.15,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": -0.18,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.22,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.2,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": -0.18,
+      "highlightTone": -1.5,
+      "shadowTone": -1.0,
+      "blacksLift": 0.042,
+      "filmicShoulder": 0.78,
+      "filmicToe": 0.14,
+      "shadowTint": [
+        -0.01,
+        0.01,
+        0.015
+      ],
+      "highlightTint": [
+        0.01,
+        0.01,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": -0.02,
+      "tintShift": -0.03,
+      "fujiRed": 0,
+      "fujiBlue": 1
+    },
+    "optics": {
+      "microContrast": 0.06,
+      "clarityRadius": 28.0,
+      "bloomStrength": 0.18,
+      "halationStrength": 0.05,
+      "colorDensity": 0.12,
+      "colorChrome": 0.2,
+      "colorChromeBlue": 0.25,
+      "vignetteStrength": 0.12,
+      "vignetteFeather": 0.75
+    },
+    "grain": {
+      "amount": 0.16,
+      "size": 1.1,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "fuji_acros",
+    "brand": "FUJIFILM",
+    "name": "ACROS",
+    "subtitle": "Đen trắng giàu chi tiết midtone, hạt mịn thích ứng theo ISO (ISO-dependent grain)",
+    "isMonochrome": true,
+    "monoChannelMix": [
+      0.28,
+      0.58,
+      0.14
+    ],
+    "colorMatrix3x3": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.26,
+      "highlightTone": 0.5,
+      "shadowTone": 1.5,
+      "blacksLift": 0.006,
+      "filmicShoulder": 0.42,
+      "filmicToe": 0.5,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.3,
+      "clarityRadius": 24.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.0,
+      "colorDensity": 0.0,
+      "colorChrome": 0.0,
+      "colorChromeBlue": 0.0,
+      "vignetteStrength": 0.24,
+      "vignetteFeather": 0.62
+    },
+    "grain": {
+      "amount": 0.32,
+      "size": 1.15,
+      "isoSensitivity": 0.65
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_standard",
+    "brand": "LEICA",
+    "name": "Leica Standard",
+    "subtitle": "Leica 3D Pop với micro-contrast cục bộ sắc mượt, chuyển sắc tự nhiên không gai",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.02,
+      -0.01,
+      -0.01,
+      0.0,
+      1.0,
+      0.0,
+      -0.01,
+      0.01,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": -1.0,
+        "satShift": 0.08,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": -0.02,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.04,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.02,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.04,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -1.0,
+        "satShift": 0.04,
+        "lumShift": -0.03
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.18,
+      "highlightTone": -0.2,
+      "shadowTone": 0.8,
+      "blacksLift": 0.004,
+      "filmicShoulder": 0.48,
+      "filmicToe": 0.38,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.02,
+      "tintShift": 0.01,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.42,
+      "clarityRadius": 34.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.02,
+      "colorDensity": 0.32,
+      "colorChrome": 0.2,
+      "colorChromeBlue": 0.15,
+      "vignetteStrength": 0.24,
+      "vignetteFeather": 0.6
+    },
+    "grain": {
+      "amount": 0.1,
+      "size": 1.05,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_vivid",
+    "brand": "LEICA",
+    "name": "Leica Vivid",
+    "subtitle": "3D Pop nổi khối mạnh, độ sâu màu cao, sắc đỏ Leica đậm đà và trong trẻo",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.06,
+      -0.03,
+      -0.03,
+      -0.01,
+      1.04,
+      -0.03,
+      -0.01,
+      -0.01,
+      1.02
+    ],
+    "hslBands": [
+      {
+        "hueShift": -2.0,
+        "satShift": 0.22,
+        "lumShift": -0.08
+      },
+      {
+        "hueShift": 1.0,
+        "satShift": 0.12,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.14,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.12,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.1,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.18,
+        "lumShift": -0.08
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.1,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.16,
+        "lumShift": -0.05
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.26,
+      "highlightTone": 0.4,
+      "shadowTone": 1.2,
+      "blacksLift": 0.002,
+      "filmicShoulder": 0.4,
+      "filmicToe": 0.46,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.03,
+      "tintShift": 0.02,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.48,
+      "clarityRadius": 32.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.02,
+      "colorDensity": 0.4,
+      "colorChrome": 0.3,
+      "colorChromeBlue": 0.25,
+      "vignetteStrength": 0.26,
+      "vignetteFeather": 0.58
+    },
+    "grain": {
+      "amount": 0.1,
+      "size": 1.05,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_natural",
+    "brand": "LEICA",
+    "name": "Leica Natural",
+    "subtitle": "Chuyển sắc cực mượt, độ bão hòa dịu mắt, micro-contrast tinh tế cho chân dung & đời thường",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      0.99,
+      0.01,
+      0.0,
+      0.0,
+      0.99,
+      0.01,
+      0.0,
+      0.01,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": -0.06,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.04,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": -0.08,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": 3.0,
+        "satShift": -0.1,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.06,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": -0.04,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.06,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.05,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.08,
+      "highlightTone": -0.6,
+      "shadowTone": 0.2,
+      "blacksLift": 0.008,
+      "filmicShoulder": 0.58,
+      "filmicToe": 0.3,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.01,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.34,
+      "clarityRadius": 36.0,
+      "bloomStrength": 0.08,
+      "halationStrength": 0.02,
+      "colorDensity": 0.22,
+      "colorChrome": 0.12,
+      "colorChromeBlue": 0.1,
+      "vignetteStrength": 0.2,
+      "vignetteFeather": 0.66
+    },
+    "grain": {
+      "amount": 0.08,
+      "size": 1.0,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_monochrome_hc",
+    "brand": "LEICA",
+    "name": "Leica Monochrome HC",
+    "subtitle": "Đen trắng tương phản sâu, đen đặc (crushed blacks), sáng trong trẻo, kết cấu cực sắc",
+    "isMonochrome": true,
+    "monoChannelMix": [
+      0.32,
+      0.54,
+      0.14
+    ],
+    "colorMatrix3x3": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.44,
+      "highlightTone": 1.2,
+      "shadowTone": 2.4,
+      "blacksLift": 0.0,
+      "filmicShoulder": 0.3,
+      "filmicToe": 0.72,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.52,
+      "clarityRadius": 30.0,
+      "bloomStrength": 0.05,
+      "halationStrength": 0.0,
+      "colorDensity": 0.0,
+      "colorChrome": 0.0,
+      "colorChromeBlue": 0.0,
+      "vignetteStrength": 0.32,
+      "vignetteFeather": 0.55
+    },
+    "grain": {
+      "amount": 0.22,
+      "size": 1.15,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_contemporary",
+    "brand": "LEICA",
+    "name": "Leica Contemporary",
+    "subtitle": "Tông màu hơi ngả lạnh tinh tế ở highlight, đỏ đậm sâu, độ bão hòa hiện đại tự nhiên",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.02,
+      -0.01,
+      -0.01,
+      0.0,
+      0.98,
+      0.02,
+      -0.01,
+      0.02,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": -2.0,
+        "satShift": 0.12,
+        "lumShift": -0.08
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.04,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": -0.1,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 6.0,
+        "satShift": -0.14,
+        "lumShift": -0.05
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.06,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.04,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.06,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.04,
+        "lumShift": -0.04
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.2,
+      "highlightTone": -0.2,
+      "shadowTone": 1.0,
+      "blacksLift": 0.006,
+      "filmicShoulder": 0.46,
+      "filmicToe": 0.42,
+      "shadowTint": [
+        -0.01,
+        0.005,
+        0.025
+      ],
+      "highlightTint": [
+        -0.015,
+        0.005,
+        0.025
+      ]
+    },
+    "wbShift": {
+      "tempShift": -0.04,
+      "tintShift": 0.01,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.4,
+      "clarityRadius": 32.0,
+      "bloomStrength": 0.07,
+      "halationStrength": 0.02,
+      "colorDensity": 0.34,
+      "colorChrome": 0.24,
+      "colorChromeBlue": 0.18,
+      "vignetteStrength": 0.26,
+      "vignetteFeather": 0.6
+    },
+    "grain": {
+      "amount": 0.12,
+      "size": 1.05,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "leica_classic",
+    "brand": "LEICA",
+    "name": "Leica Classic",
+    "subtitle": "Highlight hổ phách tinh tế, sắc đỏ Leica đậm sâu, độ sâu khối cổ điển dòng M",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.04,
+      -0.02,
+      -0.02,
+      0.01,
+      0.99,
+      0.0,
+      -0.01,
+      0.02,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": -2.0,
+        "satShift": 0.16,
+        "lumShift": -0.09
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.04,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": -0.04,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.12,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.08,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.02,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.05,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.06,
+        "lumShift": -0.04
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.22,
+      "highlightTone": -0.2,
+      "shadowTone": 1.1,
+      "blacksLift": 0.005,
+      "filmicShoulder": 0.45,
+      "filmicToe": 0.44,
+      "shadowTint": [
+        -0.01,
+        0.0,
+        0.015
+      ],
+      "highlightTint": [
+        0.04,
+        0.02,
+        -0.025
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.05,
+      "tintShift": 0.02,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.44,
+      "clarityRadius": 32.0,
+      "bloomStrength": 0.09,
+      "halationStrength": 0.03,
+      "colorDensity": 0.36,
+      "colorChrome": 0.26,
+      "colorChromeBlue": 0.15,
+      "vignetteStrength": 0.28,
+      "vignetteFeather": 0.58
+    },
+    "grain": {
+      "amount": 0.14,
+      "size": 1.1,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "ricoh_positive_film",
+    "brand": "RICOH",
+    "name": "Positive Film",
+    "subtitle": "Tương phản gắt đường phố, shadow cực sâu, màu đậm đà hơi ám vàng/lục nhẹ ở midtone",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.06,
+      -0.02,
+      -0.04,
+      0.01,
+      1.02,
+      -0.03,
+      -0.02,
+      0.03,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": 2.0,
+        "satShift": 0.16,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.12,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": 0.1,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": 0.08,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": 0.06,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.12,
+        "lumShift": -0.1
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.05,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.1,
+        "lumShift": -0.04
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.38,
+      "highlightTone": 1.0,
+      "shadowTone": 2.2,
+      "blacksLift": 0.004,
+      "filmicShoulder": 0.22,
+      "filmicToe": 0.68,
+      "shadowTint": [
+        -0.01,
+        0.012,
+        -0.01
+      ],
+      "highlightTint": [
+        0.02,
+        0.015,
+        -0.015
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.05,
+      "tintShift": -0.04,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.34,
+      "clarityRadius": 20.0,
+      "bloomStrength": 0.05,
+      "halationStrength": 0.03,
+      "colorDensity": 0.38,
+      "colorChrome": 0.35,
+      "colorChromeBlue": 0.25,
+      "vignetteStrength": 0.34,
+      "vignetteFeather": 0.5
+    },
+    "grain": {
+      "amount": 0.26,
+      "size": 1.35,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "ricoh_negative_film",
+    "brand": "RICOH",
+    "name": "Negative Film",
+    "subtitle": "Highlight dịu, shadow có chiều sâu giữ chi tiết, tông màu hoài cổ, saturation vừa phải",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      0.98,
+      0.03,
+      -0.01,
+      0.01,
+      0.96,
+      0.03,
+      0.01,
+      0.04,
+      0.95
+    ],
+    "hslBands": [
+      {
+        "hueShift": 4.0,
+        "satShift": -0.08,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.04,
+        "lumShift": 0.03
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": -0.1,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 10.0,
+        "satShift": -0.16,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": 5.0,
+        "satShift": -0.08,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -5.0,
+        "satShift": -0.1,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.12,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.08,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.08,
+      "highlightTone": -0.8,
+      "shadowTone": 0.4,
+      "blacksLift": 0.022,
+      "filmicShoulder": 0.55,
+      "filmicToe": 0.3,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.07,
+      "tintShift": 0.01,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.14,
+      "clarityRadius": 24.0,
+      "bloomStrength": 0.12,
+      "halationStrength": 0.06,
+      "colorDensity": 0.18,
+      "colorChrome": 0.2,
+      "colorChromeBlue": 0.15,
+      "vignetteStrength": 0.22,
+      "vignetteFeather": 0.65
+    },
+    "grain": {
+      "amount": 0.3,
+      "size": 1.4,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "ricoh_hi_contrast_bw",
+    "brand": "RICOH",
+    "name": "Hi-Contrast B&W",
+    "subtitle": "Hạt to kiểu film Push ISO, tương phản trắng-đen cực đoan đặc trưng street GR",
+    "isMonochrome": true,
+    "monoChannelMix": [
+      0.36,
+      0.5,
+      0.14
+    ],
+    "colorMatrix3x3": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.62,
+      "highlightTone": 2.2,
+      "shadowTone": 3.0,
+      "blacksLift": 0.0,
+      "filmicShoulder": 0.15,
+      "filmicToe": 0.85,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.48,
+      "clarityRadius": 18.0,
+      "bloomStrength": 0.04,
+      "halationStrength": 0.0,
+      "colorDensity": 0.0,
+      "colorChrome": 0.0,
+      "colorChromeBlue": 0.0,
+      "vignetteStrength": 0.4,
+      "vignetteFeather": 0.48
+    },
+    "grain": {
+      "amount": 0.68,
+      "size": 2.35,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "ricoh_cross_process",
+    "brand": "RICOH",
+    "name": "Cross Process",
+    "subtitle": "Chuyển dịch kênh RGB: cyan/green ở shadow, vàng/magenta nổi bật ở highlight",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.04,
+      -0.04,
+      0.0,
+      -0.02,
+      1.05,
+      -0.03,
+      0.03,
+      -0.02,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": -8.0,
+        "satShift": 0.18,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": 0.14,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 8.0,
+        "satShift": 0.2,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": 18.0,
+        "satShift": 0.16,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 10.0,
+        "satShift": 0.22,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -12.0,
+        "satShift": 0.1,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 12.0,
+        "satShift": 0.18,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 8.0,
+        "satShift": 0.24,
+        "lumShift": 0.02
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.28,
+      "highlightTone": 0.6,
+      "shadowTone": 1.4,
+      "blacksLift": 0.015,
+      "filmicShoulder": 0.32,
+      "filmicToe": 0.52,
+      "shadowTint": [
+        -0.055,
+        0.055,
+        0.045
+      ],
+      "highlightTint": [
+        0.065,
+        0.015,
+        0.035
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.04,
+      "tintShift": -0.05,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.26,
+      "clarityRadius": 22.0,
+      "bloomStrength": 0.14,
+      "halationStrength": 0.12,
+      "colorDensity": 0.26,
+      "colorChrome": 0.25,
+      "colorChromeBlue": 0.2,
+      "vignetteStrength": 0.3,
+      "vignetteFeather": 0.52
+    },
+    "grain": {
+      "amount": 0.32,
+      "size": 1.45,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "lumix_leica_monochrome",
+    "brand": "LUMIX",
+    "name": "Leica Monochrome (Lumix)",
+    "subtitle": "Đen trắng tinh chỉnh hợp tác Leica-Lumix: chuyển sắc sâu, highlight dịu, độ khối rõ",
+    "isMonochrome": true,
+    "monoChannelMix": [
+      0.3,
+      0.56,
+      0.14
+    ],
+    "colorMatrix3x3": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.34,
+      "highlightTone": 0.6,
+      "shadowTone": 1.8,
+      "blacksLift": 0.004,
+      "filmicShoulder": 0.38,
+      "filmicToe": 0.6,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.4,
+      "clarityRadius": 28.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.0,
+      "colorDensity": 0.0,
+      "colorChrome": 0.0,
+      "colorChromeBlue": 0.0,
+      "vignetteStrength": 0.26,
+      "vignetteFeather": 0.58
+    },
+    "grain": {
+      "amount": 0.2,
+      "size": 1.15,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "lumix_cinelike_d2",
+    "brand": "LUMIX",
+    "name": "Cinelike D2",
+    "subtitle": "Dải tương phản động rộng nhất, bảo toàn highlight tối đa, sẵn sàng ghép Real-Time LUT",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      0.96,
+      0.03,
+      0.01,
+      0.01,
+      0.97,
+      0.02,
+      0.01,
+      0.02,
+      0.97
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": -0.14,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.1,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.12,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.14,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.1,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": -0.12,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.14,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.14,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": -0.12,
+      "highlightTone": -1.4,
+      "shadowTone": -0.8,
+      "blacksLift": 0.03,
+      "filmicShoulder": 0.72,
+      "filmicToe": 0.2,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.1,
+      "clarityRadius": 26.0,
+      "bloomStrength": 0.06,
+      "halationStrength": 0.02,
+      "colorDensity": 0.1,
+      "colorChrome": 0.1,
+      "colorChromeBlue": 0.1,
+      "vignetteStrength": 0.1,
+      "vignetteFeather": 0.75
+    },
+    "grain": {
+      "amount": 0.1,
+      "size": 1.05,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": "luts/neutral_filmic_17.cube"
+  },
+  {
+    "id": "lumix_cinelike_v2",
+    "brand": "LUMIX",
+    "name": "Cinelike V2",
+    "subtitle": "Tương phản điện ảnh đậm đà hơn D2, giữ highlight mượt mà và màu sắc sẵn sàng dùng ngay",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.02,
+      -0.01,
+      -0.01,
+      0.0,
+      1.01,
+      -0.01,
+      -0.01,
+      0.01,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.06,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.04,
+        "lumShift": 0.01
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.02,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.0,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.02,
+        "lumShift": -0.01
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.06,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.04,
+        "lumShift": -0.02
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.18,
+      "highlightTone": -0.4,
+      "shadowTone": 0.8,
+      "blacksLift": 0.014,
+      "filmicShoulder": 0.56,
+      "filmicToe": 0.38,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.02,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.2,
+      "clarityRadius": 26.0,
+      "bloomStrength": 0.08,
+      "halationStrength": 0.03,
+      "colorDensity": 0.22,
+      "colorChrome": 0.18,
+      "colorChromeBlue": 0.18,
+      "vignetteStrength": 0.16,
+      "vignetteFeather": 0.68
+    },
+    "grain": {
+      "amount": 0.12,
+      "size": 1.1,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "lumix_l_classic_neo",
+    "brand": "LUMIX",
+    "name": "L.ClassicNeo",
+    "subtitle": "Màu phim analog nhẹ nhàng, tương phản trung bình thấp, hạt mịn hoài niệm",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      0.97,
+      0.04,
+      -0.01,
+      0.01,
+      0.96,
+      0.03,
+      0.02,
+      0.05,
+      0.93
+    ],
+    "hslBands": [
+      {
+        "hueShift": 3.0,
+        "satShift": -0.16,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.08,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": -0.14,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 10.0,
+        "satShift": -0.22,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.12,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": -0.16,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.16,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.14,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": -0.04,
+      "highlightTone": -0.6,
+      "shadowTone": 0.2,
+      "blacksLift": 0.026,
+      "filmicShoulder": 0.55,
+      "filmicToe": 0.25,
+      "shadowTint": [
+        -0.008,
+        0.01,
+        0.012
+      ],
+      "highlightTint": [
+        0.02,
+        0.015,
+        -0.01
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.06,
+      "tintShift": -0.02,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.12,
+      "clarityRadius": 24.0,
+      "bloomStrength": 0.14,
+      "halationStrength": 0.05,
+      "colorDensity": 0.14,
+      "colorChrome": 0.15,
+      "colorChromeBlue": 0.15,
+      "vignetteStrength": 0.16,
+      "vignetteFeather": 0.7
+    },
+    "grain": {
+      "amount": 0.24,
+      "size": 1.2,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "kodak_portra_400",
+    "brand": "KODAK",
+    "name": "Kodak Portra 400",
+    "subtitle": "Tông da vàng hồng tự nhiên nịnh mắt, highlight ấm dịu, shadow nâng nhẹ ấm/rêu",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.02,
+      0.01,
+      -0.03,
+      0.02,
+      0.98,
+      0.0,
+      -0.01,
+      0.04,
+      0.97
+    ],
+    "hslBands": [
+      {
+        "hueShift": 6.0,
+        "satShift": -0.08,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": -0.04,
+        "lumShift": 0.06
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": -0.1,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -8.0,
+        "satShift": -0.18,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.1,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": -0.12,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.14,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.1,
+        "lumShift": 0.02
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.06,
+      "highlightTone": -1.0,
+      "shadowTone": 0.2,
+      "blacksLift": 0.024,
+      "filmicShoulder": 0.66,
+      "filmicToe": 0.24,
+      "shadowTint": [
+        0.008,
+        0.016,
+        -0.005
+      ],
+      "highlightTint": [
+        0.032,
+        0.018,
+        -0.018
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.11,
+      "tintShift": 0.04,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.12,
+      "clarityRadius": 26.0,
+      "bloomStrength": 0.16,
+      "halationStrength": 0.14,
+      "colorDensity": 0.18,
+      "colorChrome": 0.18,
+      "colorChromeBlue": 0.1,
+      "vignetteStrength": 0.15,
+      "vignetteFeather": 0.72
+    },
+    "grain": {
+      "amount": 0.28,
+      "size": 1.3,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "kodak_portra_800",
+    "brand": "KODAK",
+    "name": "Kodak Portra 800",
+    "subtitle": "Giàu màu và ấm áp hơn Portra 400, tương phản nhỉnh hơn, hạt ISO 800 hữu cơ rõ nét",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.04,
+      0.0,
+      -0.04,
+      0.02,
+      0.98,
+      0.0,
+      -0.01,
+      0.03,
+      0.98
+    ],
+    "hslBands": [
+      {
+        "hueShift": 5.0,
+        "satShift": 0.04,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.06,
+        "lumShift": 0.05
+      },
+      {
+        "hueShift": -5.0,
+        "satShift": 0.04,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": -0.08,
+        "lumShift": -0.03
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.04,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -5.0,
+        "satShift": 0.02,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": -0.06,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 3.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.14,
+      "highlightTone": -0.6,
+      "shadowTone": 0.6,
+      "blacksLift": 0.02,
+      "filmicShoulder": 0.58,
+      "filmicToe": 0.32,
+      "shadowTint": [
+        0.01,
+        0.018,
+        -0.008
+      ],
+      "highlightTint": [
+        0.038,
+        0.02,
+        -0.022
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.14,
+      "tintShift": 0.04,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.16,
+      "clarityRadius": 24.0,
+      "bloomStrength": 0.2,
+      "halationStrength": 0.2,
+      "colorDensity": 0.24,
+      "colorChrome": 0.22,
+      "colorChromeBlue": 0.14,
+      "vignetteStrength": 0.18,
+      "vignetteFeather": 0.66
+    },
+    "grain": {
+      "amount": 0.4,
+      "size": 1.55,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "kodak_gold_200",
+    "brand": "KODAK",
+    "name": "Kodak Gold 200",
+    "subtitle": "Tông vàng ấm ánh nắng chiều, tương phản vui tươi, hạt rõ ở vùng midtone",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.07,
+      -0.02,
+      -0.05,
+      0.02,
+      1.0,
+      -0.02,
+      -0.02,
+      0.03,
+      0.99
+    ],
+    "hslBands": [
+      {
+        "hueShift": 5.0,
+        "satShift": 0.12,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 3.0,
+        "satShift": 0.14,
+        "lumShift": 0.04
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.18,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -10.0,
+        "satShift": -0.08,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": -0.04,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -5.0,
+        "satShift": 0.06,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.06,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.22,
+      "highlightTone": 0.2,
+      "shadowTone": 1.2,
+      "blacksLift": 0.014,
+      "filmicShoulder": 0.42,
+      "filmicToe": 0.44,
+      "shadowTint": [
+        0.012,
+        0.008,
+        -0.012
+      ],
+      "highlightTint": [
+        0.05,
+        0.032,
+        -0.032
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.18,
+      "tintShift": 0.02,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.2,
+      "clarityRadius": 22.0,
+      "bloomStrength": 0.2,
+      "halationStrength": 0.22,
+      "colorDensity": 0.24,
+      "colorChrome": 0.25,
+      "colorChromeBlue": 0.1,
+      "vignetteStrength": 0.22,
+      "vignetteFeather": 0.62
+    },
+    "grain": {
+      "amount": 0.38,
+      "size": 1.5,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "kodak_ultramax_400",
+    "brand": "KODAK",
+    "name": "Kodak Ultramax 400",
+    "subtitle": "Màu sắc tươi sáng giàu sức sống, xanh dương và vàng nổi bật, hạt ISO 400 đậm chất phim phổ thông",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.06,
+      -0.02,
+      -0.04,
+      0.0,
+      1.01,
+      -0.01,
+      -0.02,
+      0.0,
+      1.02
+    ],
+    "hslBands": [
+      {
+        "hueShift": 4.0,
+        "satShift": 0.16,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.14,
+        "lumShift": 0.03
+      },
+      {
+        "hueShift": -3.0,
+        "satShift": 0.18,
+        "lumShift": 0.02
+      },
+      {
+        "hueShift": -6.0,
+        "satShift": 0.04,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.08,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.2,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.06,
+        "lumShift": -0.02
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.1,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.26,
+      "highlightTone": 0.4,
+      "shadowTone": 1.4,
+      "blacksLift": 0.012,
+      "filmicShoulder": 0.38,
+      "filmicToe": 0.48,
+      "shadowTint": [
+        -0.005,
+        0.008,
+        0.012
+      ],
+      "highlightTint": [
+        0.042,
+        0.026,
+        -0.024
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.12,
+      "tintShift": 0.01,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.22,
+      "clarityRadius": 22.0,
+      "bloomStrength": 0.18,
+      "halationStrength": 0.2,
+      "colorDensity": 0.28,
+      "colorChrome": 0.26,
+      "colorChromeBlue": 0.22,
+      "vignetteStrength": 0.22,
+      "vignetteFeather": 0.6
+    },
+    "grain": {
+      "amount": 0.46,
+      "size": 1.65,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "kodak_ektar_100",
+    "brand": "KODAK",
+    "name": "Kodak Ektar 100",
+    "subtitle": "Độ mịn cực cao, màu rực rỡ sắc nét, đỏ và xanh dương sâu, tương phản rõ",
+    "isMonochrome": false,
+    "monoChannelMix": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "colorMatrix3x3": [
+      1.1,
+      -0.05,
+      -0.05,
+      -0.02,
+      1.04,
+      -0.02,
+      -0.03,
+      -0.02,
+      1.05
+    ],
+    "hslBands": [
+      {
+        "hueShift": -3.0,
+        "satShift": 0.28,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.16,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.16,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": -4.0,
+        "satShift": 0.14,
+        "lumShift": -0.06
+      },
+      {
+        "hueShift": 4.0,
+        "satShift": 0.2,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -5.0,
+        "satShift": 0.3,
+        "lumShift": -0.1
+      },
+      {
+        "hueShift": 2.0,
+        "satShift": 0.14,
+        "lumShift": -0.04
+      },
+      {
+        "hueShift": -2.0,
+        "satShift": 0.2,
+        "lumShift": -0.04
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.32,
+      "highlightTone": 0.8,
+      "shadowTone": 1.6,
+      "blacksLift": 0.004,
+      "filmicShoulder": 0.32,
+      "filmicToe": 0.56,
+      "shadowTint": [
+        -0.008,
+        0.0,
+        0.015
+      ],
+      "highlightTint": [
+        0.02,
+        0.008,
+        -0.01
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.06,
+      "tintShift": 0.02,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.28,
+      "clarityRadius": 22.0,
+      "bloomStrength": 0.08,
+      "halationStrength": 0.1,
+      "colorDensity": 0.38,
+      "colorChrome": 0.4,
+      "colorChromeBlue": 0.38,
+      "vignetteStrength": 0.18,
+      "vignetteFeather": 0.64
+    },
+    "grain": {
+      "amount": 0.1,
+      "size": 0.95,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  },
+  {
+    "id": "kodak_tri_x_400",
+    "brand": "KODAK",
+    "name": "Kodak Tri-X 400",
+    "subtitle": "Đen trắng cổ điển, tương phản cao, cấu trúc hạt bạc rõ nét kiểu ảnh báo chí",
+    "isMonochrome": true,
+    "monoChannelMix": [
+      0.3,
+      0.56,
+      0.14
+    ],
+    "colorMatrix3x3": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "hslBands": [
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      },
+      {
+        "hueShift": 0.0,
+        "satShift": 0.0,
+        "lumShift": 0.0
+      }
+    ],
+    "toneCurve": {
+      "contrast": 0.36,
+      "highlightTone": 0.8,
+      "shadowTone": 1.8,
+      "blacksLift": 0.008,
+      "filmicShoulder": 0.32,
+      "filmicToe": 0.58,
+      "shadowTint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "highlightTint": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wbShift": {
+      "tempShift": 0.0,
+      "tintShift": 0.0,
+      "fujiRed": 0,
+      "fujiBlue": 0
+    },
+    "optics": {
+      "microContrast": 0.34,
+      "clarityRadius": 22.0,
+      "bloomStrength": 0.08,
+      "halationStrength": 0.0,
+      "colorDensity": 0.0,
+      "colorChrome": 0.0,
+      "colorChromeBlue": 0.0,
+      "vignetteStrength": 0.26,
+      "vignetteFeather": 0.6
+    },
+    "grain": {
+      "amount": 0.48,
+      "size": 1.65,
+      "isoSensitivity": 0.0
+    },
+    "lutAssetPath": null
+  }
+]
