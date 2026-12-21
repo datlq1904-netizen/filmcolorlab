@@ -145,8 +145,7 @@ class ImageProcessor(
         val vs = GlShaderUtils.loadAssetText(context, "shaders/vertex_quad.glsl")
         val fsPass1Raw = GlShaderUtils.loadAssetText(context, "shaders/pass1_color_science.glsl")
         val fsPass1 = if (isCameraOesMode) {
-            fsPass1Raw.replace("#version 300 es", "#version 300 es
-#define USE_OES_TEXTURE")
+            fsPass1Raw.replace("#version 300 es", "#version 300 es\n#define USE_OES_TEXTURE")
         } else {
             fsPass1Raw
         }

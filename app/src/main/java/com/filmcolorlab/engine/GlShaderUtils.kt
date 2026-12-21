@@ -46,8 +46,7 @@ object GlShaderUtils {
         GLES30.glGetShaderiv(shader, GLES30.GL_COMPILE_STATUS, status, 0)
         if (status[0] == 0) {
             val log = GLES30.glGetShaderInfoLog(shader)
-            Log.e(TAG, "Shader compile error:
-$log")
+            Log.e(TAG, "Shader compile error:\n$log")
             GLES30.glDeleteShader(shader)
             error("GL Shader compile failed: $log")
         }

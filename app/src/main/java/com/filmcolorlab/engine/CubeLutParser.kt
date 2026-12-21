@@ -39,7 +39,7 @@ object CubeLutParser {
                         title = line.substringAfter("TITLE").trim().trim('"')
                     }
                     line.startsWith("LUT_3D_SIZE", ignoreCase = true) -> {
-                        size = line.split(Regex("\s+")).getOrNull(1)?.toIntOrNull() ?: 0
+                        size = line.split(Regex("\\s+")).getOrNull(1)?.toIntOrNull() ?: 0
                     }
                     line.startsWith("DOMAIN_MIN", ignoreCase = true) ||
                     line.startsWith("DOMAIN_MAX", ignoreCase = true) ||
@@ -47,7 +47,7 @@ object CubeLutParser {
                         // Standard domain [0,1] assumed for camera display LUTs
                     }
                     else -> {
-                        val parts = line.split(Regex("\s+"))
+                        val parts = line.split(Regex("\\s+"))
                         if (parts.size >= 3) {
                             val r = parts[0].toFloatOrNull()
                             val g = parts[1].toFloatOrNull()
