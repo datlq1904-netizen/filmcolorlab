@@ -54,7 +54,7 @@ void main() {
 
     // 1. Optical Bloom (Screen blend)
     if (uBloomStrength > 0.001) {
-        vec3 b = bloom * uBloomStrength * 0.65;
+        vec3 b = bloom * uBloomStrength * 0.28;
         color = 1.0 - (1.0 - clamp(color, 0.0, 1.0)) * (1.0 - clamp(b, 0.0, 1.0));
     }
 
@@ -62,7 +62,7 @@ void main() {
     if (uHalationStrength > 0.001) {
         vec3 halationTint = vec3(1.0, 0.24, 0.06);
         float bloomLuma = dot(bloom, vec3(0.2126, 0.7152, 0.0722));
-        color += halationTint * bloomLuma * uHalationStrength * 0.55;
+        color += halationTint * bloomLuma * uHalationStrength * 0.22;
     }
 
     // 3. Natural Optical Vignette (cos^4 lens falloff approximation)
@@ -86,7 +86,7 @@ void main() {
         float g1 = organicNoise(grainCoord + vec2(uGrainSeed * 17.3, uGrainSeed * 9.1));
         float g2 = organicNoise(grainCoord * 2.13 - vec2(uGrainSeed * 5.7, uGrainSeed * 13.4));
         float grain = (g1 * 0.65 + g2 * 0.35);
-        srgb = clamp(srgb + vec3(grain * uGrainAmount * 0.14 * lumaMask), 0.0, 1.0);
+        srgb = clamp(srgb + vec3(grain * uGrainAmount * 0.085 * lumaMask), 0.0, 1.0);
     }
 
     fragColor = vec4(srgb, 1.0);

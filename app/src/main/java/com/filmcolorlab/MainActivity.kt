@@ -2,6 +2,7 @@ package com.filmcolorlab
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -61,9 +62,9 @@ private fun FilmColorLabApp() {
             contentAlignment = Alignment.Center
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("FilmColorLab requires Camera permission", color = Color.White)
+                Text("FilmColorLab cần quyền Camera để chụp ảnh", color = Color.White)
                 Button(onClick = { permLauncher.launch(Manifest.permission.CAMERA) }) {
-                    Text("Grant Camera Permission")
+                    Text("Cấp quyền Camera")
                 }
             }
         }
@@ -71,12 +72,25 @@ private fun FilmColorLabApp() {
     }
 
     val navController = rememberNavController()
+    var pendingEditorUri by remember { mutableStateOf<Uri?>(null) }
+
     NavHost(navController = navController, startDestination = "camera") {
         composable("camera") {
-            CameraScreen(onOpenEditor = { navController.navigate("editor") })
+            CameraScreen(
+                onOpenEditor = { uri ->
+                    pendingEditorUri = uri
+                    navController.navigate("editor")
+                }
+            )
         }
         composable("editor") {
-            EditorScreen(onBackToCamera = { navController.popBackStack() })
+            EditorScreen(
+                initialImageUri = pendingEditorUri,
+                onBackToCamera = {
+                    pendingEditorUri = null
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }

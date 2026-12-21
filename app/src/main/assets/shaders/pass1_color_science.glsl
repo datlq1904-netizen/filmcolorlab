@@ -191,14 +191,14 @@ vec3 applyHslCurves(vec3 srgb) {
     for (int i = 0; i < 8; i++) {
         float dist = abs(hsl.x - centers[i]);
         dist = min(dist, 1.0 - dist);
-        float w = exp(-dist * dist * 120.0);
+        float w = exp(-dist * dist * 58.0);
         accum += uHslBands[i] * w;
         wSum += w;
     }
     vec3 delta = (wSum > 1e-4) ? (accum / wSum) : vec3(0.0);
 
     // Mask by saturation so neutrals don't get tinted
-    float satMask = smoothstep(0.03, 0.22, hsl.y);
+    float satMask = smoothstep(0.08, 0.28, hsl.y);
     hsl.x = fract(hsl.x + delta.x * satMask);
     hsl.y = clamp(hsl.y * (1.0 + delta.y), 0.0, 1.0);
     hsl.z = clamp(hsl.z + delta.z * 0.25 * satMask, 0.0, 1.0);
@@ -241,7 +241,7 @@ void main() {
     // 5. Filmic Tone Curve (soft highlight roll-off, no hard clipping)
     vec3 filmic = filmicToneCurve(max(linear, vec3(0.0)));
     // Blend gentle filmic roll-off while preserving linear midtone integrity
-    linear = mix(clamp(linear, 0.0, 1.0), filmic, 0.68);
+    linear = mix(clamp(linear, 0.0, 1.0), filmic, 0.52);
 
     // 6. Contrast pivot around 18% middle gray
     float contrastFactor = 1.0 + uContrast * 0.6;

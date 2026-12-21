@@ -1,10 +1,15 @@
 package com.filmcolorlab.ui.camera
 
+import android.content.Intent
+import android.graphics.Bitmap
+import android.net.Uri
 import android.opengl.GLSurfaceView
+import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,6 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -59,7 +66,7 @@ import kotlinx.coroutines.withContext
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CameraScreen(
-    onOpenEditor: () -> Unit
+    onOpenEditor: (Uri?) -> Unit
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -80,6 +87,10 @@ fun CameraScreen(
     var frameCount by remember { mutableIntStateOf(1) }
     var glSurfaceViewRef by remember { mutableStateOf<GLSurfaceView?>(null) }
     var focusIndicator by remember { mutableStateOf<Offset?>(null) }
+    var lastCapturedThumb by remember { mutableStateOf<Bitmap?>(null) }
+    var lastCapturedUri by remember { mutableStateOf<Uri?>(null) }
+    var lastCapturedLabel by remember { mutableStateOf("") }
+    var showLightbox by remember { mutableStateOf(false) }
 
     val cameraManager = remember { CameraManager(context) }
     val imageProcessor = remember { ImageProcessor(context, isCameraOesMode = true) }
@@ -131,10 +142,10 @@ fun CameraScreen(
         }
     }
 
+    Box(modifier = Modifier.fillMaxSize().background(ObsidianBg)) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObsidianBg)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -184,6 +195,12 @@ fun CameraScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                VintageSwitchButton(
+                    label = "EDIT",
+                    active = false,
+                    activeColor = KodakAmber,
+                    onClick = { onOpenEditor(null) }
+                )
                 VintageSwitchButton(
                     label = "LUT",
                     active = activeProfile.customLutUri != null,
@@ -581,17 +598,36 @@ fun CameraScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Film Roll / Darkroom Editor Button
+            // Last Captured Photo Thumbnail (Opens Lightbox Viewer or Phone Gallery)
             Box(
                 modifier = Modifier
-                    .size(46.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
                     .background(CameraSurface)
-                    .border(1.2.dp, VintageBorder, CircleShape)
-                    .clickable { onOpenEditor() },
+                    .border(1.5.dp, if (lastCapturedThumb != null) KodakAmber else VintageBorder, CircleShape)
+                    .clickable {
+                        if (lastCapturedThumb != null) {
+                            showLightbox = true
+                        } else {
+                            runCatching {
+                                val intent = Intent(Intent.ACTION_VIEW, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+                                context.startActivity(intent)
+                            }
+                        }
+                    },
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Default.PhotoLibrary, contentDescription = "Darkroom Editor", tint = WarmWhite, modifier = Modifier.size(20.dp))
+                val thumb = lastCapturedThumb
+                if (thumb != null) {
+                    Image(
+                        bitmap = thumb.asImageBitmap(),
+                        contentDescription = "Xem ảnh vừa chụp",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Icon(Icons.Default.PhotoLibrary, contentDescription = "Xem ảnh đã chụp", tint = WarmWhite, modifier = Modifier.size(20.dp))
+                }
             }
 
             // Iconic Mechanical Threaded Shutter Release Button
@@ -616,6 +652,12 @@ fun CameraScreen(
                                             params = editParams
                                         )
                                         rawBitmap.recycle()
+                                        val previewCopy = Bitmap.createScaledBitmap(
+                                            processed,
+                                            (processed.width / 3).coerceIn(320, 1080),
+                                            (processed.height / 3).coerceIn(320, 1440),
+                                            true
+                                        )
                                         val saved = ExifExporter.saveProcessedBitmap(
                                             context = context,
                                             bitmap = processed,
@@ -623,17 +665,23 @@ fun CameraScreen(
                                             params = editParams
                                         )
                                         processed.recycle()
-                                        saved
+                                        Pair(saved, previewCopy)
                                     }
+                                    val (savedRes, previewBmp) = result
                                     isCapturing = false
-                                    result.onSuccess {
+                                    savedRes.onSuccess { savedUri ->
                                         frameCount++
+                                        lastCapturedThumb?.recycle()
+                                        lastCapturedThumb = previewBmp
+                                        lastCapturedUri = savedUri
+                                        lastCapturedLabel = "${activeProfile.brand.displayName} • ${activeProfile.name}"
                                         Toast.makeText(
                                             context,
-                                            "Đã lưu ảnh ${activeProfile.name} (Pictures/FilmColorLab)",
+                                            "Đã lưu ${activeProfile.name}",
                                             Toast.LENGTH_SHORT
                                         ).show()
                                     }.onFailure { err ->
+                                        previewBmp.recycle()
                                         Toast.makeText(
                                             context,
                                             "Lỗi lưu ảnh: ${err.localizedMessage ?: err.javaClass.simpleName}",
@@ -677,6 +725,78 @@ fun CameraScreen(
                     fontFamily = FontFamily.Monospace,
                     color = MutedSlate
                 )
+            }
+        }
+    }
+
+        // === FULL-SCREEN VINTAGE PHOTO VIEWER (Xem ảnh vừa chụp) ===
+        if (showLightbox && lastCapturedThumb != null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color(0xF50B0A09))
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(14.dp),
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text("FILM REVIEW", fontSize = 9.sp, letterSpacing = 1.6.sp, fontFamily = FontFamily.Monospace, color = KodakAmber)
+                            Text(lastCapturedLabel, fontSize = 14.sp, fontFamily = FontFamily.Serif, color = WarmWhite, fontWeight = FontWeight.SemiBold)
+                        }
+                        VintageSwitchButton(label = "ĐÓNG", active = true, onClick = { showLightbox = false })
+                    }
+
+                    Image(
+                        bitmap = lastCapturedThumb!!.asImageBitmap(),
+                        contentDescription = "Ảnh vừa chụp",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .padding(vertical = 12.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .border(1.dp, VintageBorder, RoundedCornerShape(6.dp))
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                lastCapturedUri?.let { uri ->
+                                    runCatching {
+                                        val intent = Intent(Intent.ACTION_VIEW).apply {
+                                            setDataAndType(uri, "image/*")
+                                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                        }
+                                        context.startActivity(intent)
+                                    }
+                                }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Mở Thư viện", fontSize = 12.sp, color = WarmWhite)
+                        }
+                        Button(
+                            onClick = {
+                                showLightbox = false
+                                onOpenEditor(lastCapturedUri)
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Chỉnh trong Editor", fontSize = 12.sp)
+                        }
+                    }
+                }
             }
         }
     }

@@ -332,7 +332,7 @@ class ImageProcessor(
         GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
         GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, opticsTarget.textureId)
         GLES30.glUniform1i(GLES30.glGetUniformLocation(progPass3Extract, "uColorTex"), 0)
-        GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass3Extract, "uThreshold"), 0.85f)
+        GLES30.glUniform1f(GLES30.glGetUniformLocation(progPass3Extract, "uThreshold"), 0.92f)
         drawQuad()
 
         // --- PASS 4: Separable Multi-Pass Gaussian Blur (H + V x2) ---

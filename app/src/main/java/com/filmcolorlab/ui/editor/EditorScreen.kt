@@ -59,6 +59,7 @@ private enum class EditorTab(val title: String) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditorScreen(
+    initialImageUri: Uri? = null,
     onBackToCamera: () -> Unit
 ) {
     val context = LocalContext.current
@@ -79,6 +80,24 @@ fun EditorScreen(
     var isHoldingOriginal by remember { mutableStateOf(false) }
     var glViewRef by remember { mutableStateOf<GLSurfaceView?>(null) }
     var isExporting by remember { mutableStateOf(false) }
+
+    LaunchedEffect(initialImageUri) {
+        val uri = initialImageUri ?: return@LaunchedEffect
+        sourceUri = uri
+        runCatching {
+            val bmp = withContext(Dispatchers.IO) {
+                val src = ImageDecoder.createSource(context.contentResolver, uri)
+                ImageDecoder.decodeBitmap(src) { decoder, _, _ ->
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                }
+            }
+            sourceBitmap = bmp
+            val mask = withContext(Dispatchers.Default) { bokehEngine.generateForegroundMask(bmp) }
+            depthMask = mask
+            processor.setEditorBitmap(bmp, mask)
+            glViewRef?.requestRender()
+        }
+    }
 
     // Image picker (JPEG / PNG / DNG)
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->

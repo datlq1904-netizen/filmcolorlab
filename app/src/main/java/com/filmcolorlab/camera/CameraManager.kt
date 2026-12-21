@@ -13,6 +13,7 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.params.RggbChannelVector
+import android.util.Size
 import android.view.Surface
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2CameraControl
@@ -28,6 +29,9 @@ import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.core.SurfaceOrientedMeteringPointFactory
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
@@ -80,14 +84,10 @@ class CameraManager(private val context: Context) : SensorEventListener {
             filteredAy += alpha * (event.values[1] - filteredAy)
             filteredAz += alpha * (event.values[2] - filteredAz)
 
-            // When phone is pointed nearly straight down/up, freeze horizon to prevent wild spinning
             val flat = abs(filteredAz) > 8.8f
             _isPhoneFlat.value = flat
             if (!flat) {
-                // Positive roll = tilted left, negative = tilted right;
-                // atan2(ax, ay) gives tilt angle from portrait vertical; negate to keep horizon bar level with earth
                 val rawDeg = Math.toDegrees(atan2(filteredAx.toDouble(), filteredAy.toDouble())).toFloat()
-                // Normalize to [-90, +90] around nearest horizontal axis
                 val normalized = when {
                     rawDeg > 90f -> rawDeg - 180f
                     rawDeg < -90f -> rawDeg + 180f
@@ -100,6 +100,7 @@ class CameraManager(private val context: Context) : SensorEventListener {
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
+    @OptIn(ExperimentalCamera2Interop::class)
     fun bindToOpenGlSurface(
         lifecycleOwner: LifecycleOwner,
         surfaceTexture: SurfaceTexture,
@@ -110,19 +111,37 @@ class CameraManager(private val context: Context) : SensorEventListener {
             val provider = providerFuture.get()
             cameraProvider = provider
 
-            val preview = Preview.Builder().build().also { p ->
-                p.setSurfaceProvider(ContextCompat.getMainExecutor(context)) { request ->
-                    val res = request.resolution
-                    surfaceTexture.setDefaultBufferSize(res.width, res.height)
-                    val surface = Surface(surfaceTexture)
-                    request.provideSurface(surface, cameraExecutor) {
-                        surface.release()
+            // High-resolution 4:3 selector for crisp live viewfinder
+            val previewResSelector = ResolutionSelector.Builder()
+                .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+                .setResolutionStrategy(
+                    ResolutionStrategy(Size(1920, 1440), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER)
+                )
+                .build()
+
+            // Full-resolution 4:3 selector for razor-sharp photo capture
+            val captureResSelector = ResolutionSelector.Builder()
+                .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+                .setResolutionStrategy(ResolutionStrategy.HIGHEST_AVAILABLE_STRATEGY)
+                .build()
+
+            val preview = Preview.Builder()
+                .setResolutionSelector(previewResSelector)
+                .build().also { p ->
+                    p.setSurfaceProvider(ContextCompat.getMainExecutor(context)) { request ->
+                        val res = request.resolution
+                        surfaceTexture.setDefaultBufferSize(res.width, res.height)
+                        val surface = Surface(surfaceTexture)
+                        request.provideSurface(surface, cameraExecutor) {
+                            surface.release()
+                        }
                     }
                 }
-            }
 
             imageCapture = ImageCapture.Builder()
-                .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+                .setJpegQuality(98)
+                .setResolutionSelector(captureResSelector)
                 .build()
 
             val analysis = ImageAnalysis.Builder()
@@ -136,14 +155,25 @@ class CameraManager(private val context: Context) : SensorEventListener {
 
             val selector = CameraSelector.Builder().requireLensFacing(lensFacing).build()
             provider.unbindAll()
-            camera = provider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture, analysis)
+            val boundCam = provider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture, analysis)
+            camera = boundCam
+
+            // Enable OEM ISP high-quality sharpening, denoising, and continuous autofocus
+            val c2Control = Camera2CameraControl.from(boundCam.cameraControl)
+            c2Control.setCaptureRequestOptions(
+                CaptureRequestOptions.Builder()
+                    .setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
+                    .setCaptureRequestOption(CaptureRequest.EDGE_MODE, CaptureRequest.EDGE_MODE_HIGH_QUALITY)
+                    .setCaptureRequestOption(CaptureRequest.NOISE_REDUCTION_MODE, CaptureRequest.NOISE_REDUCTION_MODE_HIGH_QUALITY)
+                    .build()
+            )
         }, ContextCompat.getMainExecutor(context))
     }
 
     private fun analyzeFrame(proxy: ImageProxy) {
         try {
             frameThrottle++
-            if (frameThrottle % 6 != 0) return
+            if (frameThrottle % 8 != 0) return
             val bmp = proxy.toBitmap()
             _sceneDr.value = ImageProcessor.analyzeSceneDynamicRange(bmp)
             bmp.recycle()
@@ -168,6 +198,9 @@ class CameraManager(private val context: Context) : SensorEventListener {
 
         val builder = CaptureRequestOptions.Builder()
             .setCaptureRequestOption(CaptureRequest.CONTROL_AE_LOCK, settings.aeLocked)
+            .setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
+            .setCaptureRequestOption(CaptureRequest.EDGE_MODE, CaptureRequest.EDGE_MODE_HIGH_QUALITY)
+            .setCaptureRequestOption(CaptureRequest.NOISE_REDUCTION_MODE, CaptureRequest.NOISE_REDUCTION_MODE_HIGH_QUALITY)
 
         if (settings.isManualMode) {
             builder.setCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_OFF)
@@ -214,7 +247,8 @@ class CameraManager(private val context: Context) : SensorEventListener {
                     } else {
                         image.toBitmap()
                     }
-                    val oriented = orientAndScaleForGpu(rawBmp, rotation, maxLongEdge = 2560)
+                    // Keep crisp high resolution up to 3840px (~11MP) for sharp detail
+                    val oriented = orientAndScaleForGpu(rawBmp, rotation, maxLongEdge = 3840)
                     if (oriented !== rawBmp) rawBmp.recycle()
                     onCaptured(oriented)
                 } catch (e: Exception) {

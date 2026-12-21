@@ -116,7 +116,7 @@ data class CameraManualSettings(
     val aeLocked: Boolean = false,
     val afLocked: Boolean = false,
     val captureRawDng: Boolean = false,
-    val autoMatchLighting: Boolean = true
+    val autoMatchLighting: Boolean = false
 )
 
 data class SceneDrAnalysis(
