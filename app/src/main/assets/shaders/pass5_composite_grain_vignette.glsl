@@ -76,16 +76,17 @@ void main() {
     // 4. Encode Linear -> Display sRGB
     vec3 srgb = linearToSrgb(color);
 
-    // 5. Physical Luminance-Masked Film Grain (richer in midtones/shadows, clean in pure highlights)
+    // 5. Physical Resolution-Independent Luminance-Masked Silver Halide Grain (WYSIWYG Preview == Export)
     if (uGrainAmount > 0.001) {
         float luma = dot(srgb, vec3(0.2126, 0.7152, 0.0722));
-        // Bell curve peaking at midtones/lower-midtones, tapering off near 0.0 and 1.0
         float lumaMask = smoothstep(0.02, 0.22, luma) * (1.0 - smoothstep(0.68, 0.98, luma));
-        vec2 grainCoord = (vTexCoord * uResolution) / max(uGrainSize, 0.85);
+        // Normalize grain scale to 1080p reference so exported 2560px photos match the live viewfinder grain size
+        float resScale = min(uResolution.x, uResolution.y) / 1080.0;
+        vec2 grainCoord = (vTexCoord * uResolution) / max(uGrainSize * max(resScale, 0.5), 0.85);
         float g1 = organicNoise(grainCoord + vec2(uGrainSeed * 17.3, uGrainSeed * 9.1));
         float g2 = organicNoise(grainCoord * 2.13 - vec2(uGrainSeed * 5.7, uGrainSeed * 13.4));
         float grain = (g1 * 0.65 + g2 * 0.35);
-        srgb = clamp(srgb + vec3(grain * uGrainAmount * 0.16 * lumaMask), 0.0, 1.0);
+        srgb = clamp(srgb + vec3(grain * uGrainAmount * 0.14 * lumaMask), 0.0, 1.0);
     }
 
     fragColor = vec4(srgb, 1.0);

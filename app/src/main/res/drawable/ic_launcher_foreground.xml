@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer machined brass lens barrel -->
+    <path
+        android:fillColor="#D4A853"
+        android:pathData="M54,28a26,26 0 1,0 0,52a26,26 0 1,0 0,-52z" />
+    <!-- Gunmetal lens ring -->
+    <path
+        android:fillColor="#1B1917"
+        android:pathData="M54,31.5a22.5,22.5 0 1,0 0,45a22.5,22.5 0 1,0 0,-45z" />
+    <!-- Inner silver aperture ring -->
+    <path
+        android:fillColor="#3A352E"
+        android:pathData="M54,37a17,17 0 1,0 0,34a17,17 0 1,0 0,-34z" />
+    <!-- Deep optical glass element -->
+    <path
+        android:fillColor="#0C1116"
+        android:pathData="M54,40.5a13.5,13.5 0 1,0 0,27a13.5,13.5 0 1,0 0,-27z" />
+    <!-- Amber/Emerald multi-coating lens reflection -->
+    <path
+        android:fillColor="#4476C893"
+        android:pathData="M45,45a9,9 0 0,1 14,-2a7,7 0 0,0 -11,5z" />
+    <path
+        android:fillColor="#99EDE6D6"
+        android:pathData="M47,47a3,3 0 1,0 0.1,0z" />
+    <!-- Classic Leica-inspired red alignment dot -->
+    <path
+        android:fillColor="#C83228"
+        android:pathData="M78,31a4.2,4.2 0 1,0 0,8.4a4.2,4.2 0 1,0 0,-8.4z" />
+</vector>

@@ -158,16 +158,26 @@ vec3 sampleLutTetrahedral(vec3 color) {
     }
 }
 
-// --- ACES / Filmic S-Curve with Soft Highlight Roll-Off ---
+// --- Normalized Display-Referred Filmic S-Curve (True Highlight Roll-Off, Zero Muddy Whites) ---
+vec3 filmicRaw(vec3 x, float a, float b, float c, float d, float e) {
+    return (x * (a * x + b)) / (x * (c * x + d) + e);
+}
+
 vec3 filmicToneCurve(vec3 x) {
-    // Toe compression & shoulder roll-off
-    float a = 2.51 * (1.0 + uFilmicShoulder * 0.25);
-    float b = 0.03 + uFilmicToe * 0.02;
-    float c = 2.43 * (1.0 + uFilmicShoulder * 0.20);
-    float d = 0.59;
-    float e = 0.14;
-    vec3 mapped = clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
-    return mapped;
+    // Boost exposure slightly into filmic shoulder then normalize so 1.0 maps cleanly to 1.0
+    float shoulder = clamp(uFilmicShoulder, 0.0, 1.0);
+    float toe = clamp(uFilmicToe, 0.0, 1.0);
+    float a = 2.51;
+    float b = 0.03 + (1.0 - toe) * 0.04;
+    float c = 2.43;
+    float d = 0.59 + shoulder * 0.28;
+    float e = 0.14 + toe * 0.08;
+
+    // Pre-gain keeps middle gray (0.18) bright and natural while compressing upper highlights smoothly
+    float preGain = 1.18 + shoulder * 0.22;
+    vec3 num = filmicRaw(x * preGain, a, b, c, d, e);
+    vec3 whiteScale = max(filmicRaw(vec3(preGain), a, b, c, d, e), vec3(1e-4));
+    return clamp(num / whiteScale, 0.0, 1.0);
 }
 
 // --- 8-Band Smooth HSL Adjustment ---
@@ -231,7 +241,7 @@ void main() {
     // 5. Filmic Tone Curve (soft highlight roll-off, no hard clipping)
     vec3 filmic = filmicToneCurve(max(linear, vec3(0.0)));
     // Blend gentle filmic roll-off while preserving linear midtone integrity
-    linear = mix(clamp(linear, 0.0, 1.0), filmic, 0.85);
+    linear = mix(clamp(linear, 0.0, 1.0), filmic, 0.68);
 
     // 6. Contrast pivot around 18% middle gray
     float contrastFactor = 1.0 + uContrast * 0.6;

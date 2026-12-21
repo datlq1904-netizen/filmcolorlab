@@ -2,10 +2,10 @@ package com.filmcolorlab.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,13 +22,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.filmcolorlab.model.SceneDrAnalysis
+import com.filmcolorlab.ui.theme.CameraSurface
+import com.filmcolorlab.ui.theme.FujiEmerald
 import com.filmcolorlab.ui.theme.KodakAmber
 import com.filmcolorlab.ui.theme.LeicaRed
+import com.filmcolorlab.ui.theme.MutedSlate
+import com.filmcolorlab.ui.theme.VintageBorder
+import com.filmcolorlab.ui.theme.WarmWhite
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 /**
- * Tactile camera hardware dial (EV, Grain, Micro-Contrast) with haptic detents.
+ * Vintage machined-metal camera dial (EV, Grain, H-Tone, S-Tone, ISO, Kelvin)
+ * with engraved ticks, red index needle, and tactile haptic detents.
  */
 @Composable
 fun TactileCameraDial(
@@ -45,7 +53,8 @@ fun TactileCameraDial(
 
     Column(
         modifier = modifier
-            .background(Color(0xCC151519), RoundedCornerShape(10.dp))
+            .background(CameraSurface, RoundedCornerShape(6.dp))
+            .border(1.dp, VintageBorder, RoundedCornerShape(6.dp))
             .padding(horizontal = 10.dp, vertical = 6.dp)
             .pointerInput(value, range, step) {
                 detectHorizontalDragGestures { _, dragAmount ->
@@ -69,9 +78,16 @@ fun TactileCameraDial(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(label, fontSize = 10.sp, color = Color(0xFF9EA0A8), fontWeight = FontWeight.Medium)
             Text(
-                valueFormatter(value),
+                text = label,
+                fontSize = 9.sp,
+                letterSpacing = 1.2.sp,
+                color = MutedSlate,
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                text = valueFormatter(value),
                 fontSize = 11.sp,
                 color = KodakAmber,
                 fontFamily = FontFamily.Monospace,
@@ -79,20 +95,24 @@ fun TactileCameraDial(
             )
         }
         Spacer(Modifier.height(4.dp))
-        Canvas(modifier = Modifier.fillMaxWidth().height(14.dp)) {
-            val count = 17
+        Canvas(modifier = Modifier.fillMaxWidth().height(15.dp)) {
+            val count = 21
             val spacing = size.width / (count - 1)
-            val norm = (value - range.start) / (range.endInclusive - range.start)
-            val centerIdx = (norm * (count - 1)).roundToInt()
+            val norm = ((value - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
+            val activeIdx = (norm * (count - 1)).roundToInt()
             for (i in 0 until count) {
                 val x = i * spacing
-                val isMajor = i % 4 == 0
-                val isCenter = i == centerIdx
+                val isMajor = i % 5 == 0
+                val isCenter = i == activeIdx
                 drawLine(
-                    color = if (isCenter) LeicaRed else if (isMajor) Color.White.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.25f),
-                    start = Offset(x, if (isCenter) 0f else if (isMajor) 3f else 6f),
+                    color = when {
+                        isCenter -> LeicaRed
+                        isMajor -> WarmWhite.copy(alpha = 0.78f)
+                        else -> MutedSlate.copy(alpha = 0.32f)
+                    },
+                    start = Offset(x, if (isCenter) 0f else if (isMajor) 4f else 7f),
                     end = Offset(x, size.height),
-                    strokeWidth = if (isCenter) 2.5f else 1.2f
+                    strokeWidth = if (isCenter) 2.8f else if (isMajor) 1.5f else 1.0f
                 )
             }
         }
@@ -106,7 +126,8 @@ fun LiveRgbHistogram(
 ) {
     Canvas(
         modifier = modifier
-            .background(Color(0x990B0B0D), RoundedCornerShape(6.dp))
+            .background(Color(0xB811100F), RoundedCornerShape(4.dp))
+            .border(0.8.dp, VintageBorder, RoundedCornerShape(4.dp))
             .padding(4.dp)
     ) {
         fun drawChannel(bins: FloatArray, color: Color) {
@@ -119,34 +140,73 @@ fun LiveRgbHistogram(
             }
             path.lineTo(size.width, size.height)
             path.close()
-            drawPath(path, color = color.copy(alpha = 0.28f))
-            drawPath(path, color = color.copy(alpha = 0.85f), style = Stroke(width = 1.5f))
+            drawPath(path, color = color.copy(alpha = 0.24f))
+            drawPath(path, color = color.copy(alpha = 0.82f), style = Stroke(width = 1.4f))
         }
-        drawChannel(analysis.histogramR, Color(0xFFFF5252))
-        drawChannel(analysis.histogramG, Color(0xFF69F0AE))
-        drawChannel(analysis.histogramB, Color(0xFF448AFF))
+        drawChannel(analysis.histogramR, Color(0xFFE05A47))
+        drawChannel(analysis.histogramG, Color(0xFF76C893))
+        drawChannel(analysis.histogramB, Color(0xFF5FA8D3))
     }
 }
 
+/**
+ * Calibrated optical rangefinder horizon level.
+ * Counter-rotates accurately against device tilt so the bar remains parallel to the real-world horizon.
+ */
 @Composable
 fun HorizonLevelIndicator(
     rollDegrees: Float,
+    isPhoneFlat: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val isLevel = abs(rollDegrees) < 1.5f
-    val color = if (isLevel) Color(0xFF00E676) else Color.White.copy(alpha = 0.65f)
-    Canvas(modifier = modifier) {
-        val cx = size.width / 2f
-        val cy = size.height / 2f
-        val rad = Math.toRadians(rollDegrees.coerceIn(-35f, 35f).toDouble())
-        val halfLen = size.width * 0.36f
-        val dx = (kotlin.math.cos(rad) * halfLen).toFloat()
-        val dy = (kotlin.math.sin(rad) * halfLen).toFloat()
+    if (isPhoneFlat) return
+    val isLevel = abs(rollDegrees) <= 1.2f
+    val barColor = if (isLevel) FujiEmerald else WarmWhite.copy(alpha = 0.72f)
 
-        // Center reference ticks
-        drawLine(color.copy(alpha = 0.4f), Offset(cx - halfLen - 14f, cy), Offset(cx - halfLen - 4f, cy), 2f)
-        drawLine(color.copy(alpha = 0.4f), Offset(cx + halfLen + 4f, cy), Offset(cx + halfLen + 14f, cy), 2f)
-        // Rotating horizon bar
-        drawLine(color, Offset(cx - dx, cy - dy), Offset(cx + dx, cy + dy), strokeWidth = if (isLevel) 3f else 2f)
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Canvas(modifier = Modifier.fillMaxWidth().height(26.dp)) {
+            val cx = size.width / 2f
+            val cy = size.height / 2f
+            // Counter-rotate by -rollDegrees so the bar stays aligned with the real horizon
+            val rad = Math.toRadians((-rollDegrees).coerceIn(-45f, 45f).toDouble())
+            val halfLen = size.width * 0.30f
+            val gap = 12f
+            val cosR = cos(rad).toFloat()
+            val sinR = sin(rad).toFloat()
+
+            // Fixed left & right rangefinder reference ticks
+            drawLine(KodakAmber.copy(alpha = 0.7f), Offset(cx - halfLen - 16f, cy), Offset(cx - halfLen - 5f, cy), 2f)
+            drawLine(KodakAmber.copy(alpha = 0.7f), Offset(cx + halfLen + 5f, cy), Offset(cx + halfLen + 16f, cy), 2f)
+
+            // Center reticle dot
+            drawCircle(
+                color = if (isLevel) FujiEmerald else KodakAmber,
+                radius = 2.6f,
+                center = Offset(cx, cy)
+            )
+
+            // Rotating split horizon wings (left & right of center dot)
+            drawLine(
+                color = barColor,
+                start = Offset(cx - halfLen * cosR, cy - halfLen * sinR),
+                end = Offset(cx - gap * cosR, cy - gap * sinR),
+                strokeWidth = if (isLevel) 2.8f else 1.8f
+            )
+            drawLine(
+                color = barColor,
+                start = Offset(cx + gap * cosR, cy + gap * sinR),
+                end = Offset(cx + halfLen * cosR, cy + halfLen * sinR),
+                strokeWidth = if (isLevel) 2.8f else 1.8f
+            )
+        }
+        Text(
+            text = String.format("%+.1f°", rollDegrees),
+            fontSize = 9.sp,
+            fontFamily = FontFamily.Monospace,
+            color = if (isLevel) FujiEmerald else WarmWhite.copy(alpha = 0.65f)
+        )
     }
 }

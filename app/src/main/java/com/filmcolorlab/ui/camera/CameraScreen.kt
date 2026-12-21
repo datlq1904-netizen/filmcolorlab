@@ -4,33 +4,35 @@ import android.opengl.GLSurfaceView
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.ColorLens
-import androidx.compose.material.icons.filled.FileUpload
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.filmcolorlab.camera.CameraManager
 import com.filmcolorlab.data.ProfileRepository
 import com.filmcolorlab.engine.ExifExporter
@@ -45,8 +47,12 @@ import com.filmcolorlab.ui.theme.CameraSurface
 import com.filmcolorlab.ui.theme.FujiEmerald
 import com.filmcolorlab.ui.theme.KodakAmber
 import com.filmcolorlab.ui.theme.LeicaRed
+import com.filmcolorlab.ui.theme.MutedSlate
 import com.filmcolorlab.ui.theme.ObsidianBg
+import com.filmcolorlab.ui.theme.VintageBorder
+import com.filmcolorlab.ui.theme.WarmWhite
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -71,20 +77,23 @@ fun CameraScreen(
     var showProDrawer by remember { mutableStateOf(false) }
     var showFujiRecipeDrawer by remember { mutableStateOf(false) }
     var isCapturing by remember { mutableStateOf(false) }
+    var frameCount by remember { mutableIntStateOf(1) }
+    var glSurfaceViewRef by remember { mutableStateOf<GLSurfaceView?>(null) }
+    var focusIndicator by remember { mutableStateOf<Offset?>(null) }
 
     val cameraManager = remember { CameraManager(context) }
     val imageProcessor = remember { ImageProcessor(context, isCameraOesMode = true) }
     val horizonRoll by cameraManager.horizonRollDegrees.collectAsState()
+    val isPhoneFlat by cameraManager.isPhoneFlat.collectAsState()
     val sceneDr by cameraManager.sceneDr.collectAsState()
 
-    // Direct Camera Real-Time LUT (.cube) Importer (Panasonic Lumix Real-Time LUT Engine)
     val liveLutPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri ?: return@rememberLauncherForActivityResult
         repo.importCubeLutFromUri(uri, "live_${System.currentTimeMillis()}.cube").onSuccess { file ->
             activeProfile = activeProfile.copy(customLutUri = file.absolutePath)
-            Toast.makeText(context, "Real-Time LUT active: ${file.name}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Real-Time LUT: ${file.name}", Toast.LENGTH_SHORT).show()
         }.onFailure {
-            Toast.makeText(context, "Failed to load .cube LUT", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Không nạp được file .cube", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -99,9 +108,27 @@ fun CameraScreen(
         cameraManager.applyManualSettings(manualSettings)
     }
 
-    DisposableEffect(Unit) {
+    DisposableEffect(lifecycleOwner) {
         cameraManager.startSensors()
-        onDispose { cameraManager.release() }
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> glSurfaceViewRef?.onResume()
+                Lifecycle.Event.ON_PAUSE -> glSurfaceViewRef?.onPause()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            cameraManager.release()
+        }
+    }
+
+    LaunchedEffect(focusIndicator) {
+        if (focusIndicator != null) {
+            delay(1100)
+            focusIndicator = null
+        }
     }
 
     Column(
@@ -111,113 +138,214 @@ fun CameraScreen(
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
-        // Top HUD Bar
+        // === VINTAGE TOP PLATE (Analog Film Counter & Engraved Brass Switches) ===
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+                .background(CameraSurface)
+                .border(0.8.dp, VintageBorder)
+                .padding(horizontal = 10.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                FilterChip(
-                    selected = manualSettings.autoMatchLighting,
-                    onClick = { manualSettings = manualSettings.copy(autoMatchLighting = !manualSettings.autoMatchLighting) },
-                    label = { Text("DR", fontSize = 11.sp) },
-                    leadingIcon = { Icon(Icons.Default.AutoAwesome, null, Modifier.size(13.dp)) }
+            // Classic Film Frame Counter Window
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .background(ObsidianBg, RoundedCornerShape(3.dp))
+                        .border(1.dp, KodakAmber.copy(alpha = 0.6f), RoundedCornerShape(3.dp))
+                        .padding(horizontal = 6.dp, vertical = 3.dp)
+                ) {
+                    Text(
+                        text = String.format("EXP %02d", frameCount),
+                        fontSize = 10.sp,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.Bold,
+                        color = KodakAmber
+                    )
+                }
+                VintageSwitchButton(
+                    label = "DR",
+                    active = manualSettings.autoMatchLighting,
+                    onClick = { manualSettings = manualSettings.copy(autoMatchLighting = !manualSettings.autoMatchLighting) }
                 )
-                FilterChip(
-                    selected = manualSettings.aeLocked,
-                    onClick = { manualSettings = manualSettings.copy(aeLocked = !manualSettings.aeLocked) },
-                    label = { Text("AE-L", fontSize = 11.sp) },
-                    leadingIcon = { Icon(Icons.Default.Lock, null, Modifier.size(13.dp)) }
-                )
-                FilterChip(
-                    selected = manualSettings.captureRawDng,
-                    onClick = { manualSettings = manualSettings.copy(captureRawDng = !manualSettings.captureRawDng) },
-                    label = { Text(if (manualSettings.captureRawDng) "RAW" else "JPG", fontSize = 11.sp) }
+                VintageSwitchButton(
+                    label = "AE-L",
+                    active = manualSettings.aeLocked,
+                    activeColor = LeicaRed,
+                    onClick = { manualSettings = manualSettings.copy(aeLocked = !manualSettings.aeLocked) }
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { liveLutPicker.launch(arrayOf("*/*")) }) {
-                    Icon(Icons.Default.FileUpload, contentDescription = "Real-Time .cube LUT", tint = if (activeProfile.customLutUri != null) FujiEmerald else Color.White)
-                }
-                IconButton(onClick = {
-                    showFujiRecipeDrawer = !showFujiRecipeDrawer
-                    if (showFujiRecipeDrawer) showProDrawer = false
-                }) {
-                    Icon(Icons.Default.ColorLens, contentDescription = "Fuji Recipe Controls", tint = if (showFujiRecipeDrawer) FujiEmerald else Color.White)
-                }
-                IconButton(onClick = {
-                    showProDrawer = !showProDrawer
-                    if (showProDrawer) showFujiRecipeDrawer = false
-                }) {
-                    Icon(Icons.Default.Tune, contentDescription = "Manual Pro Controls", tint = if (showProDrawer) KodakAmber else Color.White)
-                }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                VintageSwitchButton(
+                    label = "LUT",
+                    active = activeProfile.customLutUri != null,
+                    activeColor = FujiEmerald,
+                    onClick = { liveLutPicker.launch(arrayOf("*/*")) }
+                )
+                VintageSwitchButton(
+                    label = "RECIPE",
+                    active = showFujiRecipeDrawer,
+                    activeColor = FujiEmerald,
+                    onClick = {
+                        showFujiRecipeDrawer = !showFujiRecipeDrawer
+                        if (showFujiRecipeDrawer) showProDrawer = false
+                    }
+                )
+                VintageSwitchButton(
+                    label = "M-PRO",
+                    active = showProDrawer,
+                    onClick = {
+                        showProDrawer = !showProDrawer
+                        if (showProDrawer) showFujiRecipeDrawer = false
+                    }
+                )
             }
         }
 
-        // OpenGL ES 3.0 60fps Viewfinder + HUD Overlays
+        // === OPTICAL RANGEFINDER VIEWFINDER (True 3:4 Sensor Ratio + Tap-to-Focus) ===
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .clip(RoundedCornerShape(14.dp))
-                .background(Color.Black)
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            contentAlignment = Alignment.Center
         ) {
-            AndroidView(
-                modifier = Modifier.fillMaxSize(),
-                factory = { ctx ->
-                    GLSurfaceView(ctx).apply {
-                        setEGLContextClientVersion(3)
-                        setRenderer(imageProcessor)
-                        renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
-                        imageProcessor.setOnCameraSurfaceReady { st ->
-                            cameraManager.bindToOpenGlSurface(lifecycleOwner, st)
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .aspectRatio(3f / 4f, matchHeightConstraintsFirst = true)
+                    .clip(RoundedCornerShape(6.dp))
+                    .border(1.dp, VintageBorder, RoundedCornerShape(6.dp))
+                    .background(Color.Black)
+                    .pointerInput(manualSettings.afLocked) {
+                        detectTapGestures { offset ->
+                            val nx = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                            val ny = (offset.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
+                            focusIndicator = offset
+                            cameraManager.tapToFocus(nx, ny, manualSettings.afLocked)
                         }
                     }
-                }
-            )
+            ) {
+                AndroidView(
+                    modifier = Modifier.fillMaxSize(),
+                    factory = { ctx ->
+                        GLSurfaceView(ctx).apply {
+                            setEGLContextClientVersion(3)
+                            setRenderer(imageProcessor)
+                            renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
+                            glSurfaceViewRef = this
+                            imageProcessor.setOnCameraSurfaceReady { st ->
+                                cameraManager.bindToOpenGlSurface(lifecycleOwner, st)
+                            }
+                        }
+                    }
+                )
 
+                // Vintage Brass Tap-to-Focus Reticle
+                focusIndicator?.let { pt ->
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val r = 24.dp.toPx()
+                        drawRect(
+                            color = KodakAmber,
+                            topLeft = Offset(pt.x - r, pt.y - r),
+                            size = androidx.compose.ui.geometry.Size(r * 2f, r * 2f),
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.8f)
+                        )
+                        drawCircle(KodakAmber, radius = 2.5f, center = pt)
+                    }
+                }
+
+            // Classic Rangefinder Brightline Frame Corners
+            Canvas(modifier = Modifier.fillMaxSize().padding(18.dp)) {
+                val corner = 18.dp.toPx()
+                val stroke = 1.4f
+                val c = WarmWhite.copy(alpha = 0.35f)
+                // Top-left
+                drawLine(c, Offset(0f, 0f), Offset(corner, 0f), stroke)
+                drawLine(c, Offset(0f, 0f), Offset(0f, corner), stroke)
+                // Top-right
+                drawLine(c, Offset(size.width, 0f), Offset(size.width - corner, 0f), stroke)
+                drawLine(c, Offset(size.width, 0f), Offset(size.width, corner), stroke)
+                // Bottom-left
+                drawLine(c, Offset(0f, size.height), Offset(corner, size.height), stroke)
+                drawLine(c, Offset(0f, size.height), Offset(0f, size.height - corner), stroke)
+                // Bottom-right
+                drawLine(c, Offset(size.width, size.height), Offset(size.width - corner, size.height), stroke)
+                drawLine(c, Offset(size.width, size.height), Offset(size.width, size.height - corner), stroke)
+            }
+
+            // Engraved Brass Film Stock Nameplate (Top Left)
+            Column(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(10.dp)
+                    .background(Color(0xBF11100F), RoundedCornerShape(4.dp))
+                    .border(0.8.dp, KodakAmber.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 9.dp, vertical = 5.dp)
+            ) {
+                Text(
+                    text = activeProfile.brand.displayName.uppercase(),
+                    fontSize = 9.sp,
+                    letterSpacing = 1.6.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = KodakAmber,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = activeProfile.name,
+                    fontSize = 13.sp,
+                    fontFamily = FontFamily.Serif,
+                    color = WarmWhite,
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (activeProfile.customLutUri != null) {
+                    Text(
+                        text = "3D LUT ACTIVE",
+                        fontSize = 8.sp,
+                        fontFamily = FontFamily.Monospace,
+                        color = FujiEmerald,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            // Live RGB Histogram (Top Right)
             LiveRgbHistogram(
                 analysis = sceneDr,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(10.dp)
-                    .width(104.dp)
-                    .height(48.dp)
+                    .width(96.dp)
+                    .height(44.dp)
             )
 
-            Column(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(10.dp)
-                    .background(Color(0xAA0B0B0D), RoundedCornerShape(8.dp))
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
-            ) {
-                Text(activeProfile.brand.displayName.uppercase(), fontSize = 10.sp, color = KodakAmber, fontWeight = FontWeight.Bold)
-                Text(activeProfile.name, fontSize = 13.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
-                if (activeProfile.customLutUri != null) {
-                    Text("REAL-TIME LUT ON", fontSize = 9.sp, color = FujiEmerald, fontWeight = FontWeight.Bold)
-                }
-            }
-
+            // Calibrated Rangefinder Horizon Level (Center)
             HorizonLevelIndicator(
                 rollDegrees = horizonRoll,
+                isPhoneFlat = isPhoneFlat,
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .width(160.dp)
-                    .height(24.dp)
+                    .width(170.dp)
             )
+            }
         }
 
-        // Fujifilm-style Recipe Customization Drawer (H-Tone, S-Tone, Color Chrome, FX Blue, Grain Size, WB Shift R/B)
+        // === FUJIFILM RECIPE DRAWER (H-Tone, S-Tone, WB Shift R/B, Color Chrome, Grain Size) ===
         if (showFujiRecipeDrawer) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(CameraSurface)
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .border(0.8.dp, VintageBorder)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -242,7 +370,7 @@ fun CameraScreen(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TactileCameraDial(
-                        label = "WB SHIFT R",
+                        label = "WB R",
                         value = editParams.fujiWbRed.toFloat(),
                         range = -9f..9f,
                         step = 1f,
@@ -251,7 +379,7 @@ fun CameraScreen(
                         modifier = Modifier.weight(1f)
                     )
                     TactileCameraDial(
-                        label = "WB SHIFT B",
+                        label = "WB B",
                         value = editParams.fujiWbBlue.toFloat(),
                         range = -9f..9f,
                         step = 1f,
@@ -264,8 +392,14 @@ fun CameraScreen(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    FilterChip(
-                        selected = editParams.fujiColorChromeOffset > 0f,
+                    VintageSwitchButton(
+                        label = when {
+                            editParams.fujiColorChromeOffset == 0f -> "CHROME: OFF"
+                            editParams.fujiColorChromeOffset < 0.6f -> "CHROME: WEAK"
+                            else -> "CHROME: STRONG"
+                        },
+                        active = editParams.fujiColorChromeOffset > 0f,
+                        activeColor = KodakAmber,
                         onClick = {
                             val next = when {
                                 editParams.fujiColorChromeOffset == 0f -> 0.35f
@@ -273,18 +407,16 @@ fun CameraScreen(
                                 else -> 0f
                             }
                             editParams = editParams.copy(fujiColorChromeOffset = next)
-                        },
-                        label = {
-                            val lbl = when {
-                                editParams.fujiColorChromeOffset == 0f -> "Chrome: OFF"
-                                editParams.fujiColorChromeOffset < 0.6f -> "Chrome: WEAK"
-                                else -> "Chrome: STRONG"
-                            }
-                            Text(lbl, fontSize = 10.sp)
                         }
                     )
-                    FilterChip(
-                        selected = editParams.fujiColorChromeBlueOffset > 0f,
+                    VintageSwitchButton(
+                        label = when {
+                            editParams.fujiColorChromeBlueOffset == 0f -> "FX BLUE: OFF"
+                            editParams.fujiColorChromeBlueOffset < 0.6f -> "FX BLUE: WEAK"
+                            else -> "FX BLUE: STRONG"
+                        },
+                        active = editParams.fujiColorChromeBlueOffset > 0f,
+                        activeColor = FujiEmerald,
                         onClick = {
                             val next = when {
                                 editParams.fujiColorChromeBlueOffset == 0f -> 0.35f
@@ -292,36 +424,27 @@ fun CameraScreen(
                                 else -> 0f
                             }
                             editParams = editParams.copy(fujiColorChromeBlueOffset = next)
-                        },
-                        label = {
-                            val lbl = when {
-                                editParams.fujiColorChromeBlueOffset == 0f -> "FX Blue: OFF"
-                                editParams.fujiColorChromeBlueOffset < 0.6f -> "FX Blue: WEAK"
-                                else -> "FX Blue: STRONG"
-                            }
-                            Text(lbl, fontSize = 10.sp)
                         }
                     )
-                    FilterChip(
-                        selected = editParams.grainSizeScale > 1.1f,
+                    VintageSwitchButton(
+                        label = if (editParams.grainSizeScale > 1.1f) "GRAIN: LARGE" else "GRAIN: SMALL",
+                        active = editParams.grainSizeScale > 1.1f,
                         onClick = {
                             val nextSize = if (editParams.grainSizeScale > 1.1f) 0.95f else 1.55f
                             editParams = editParams.copy(grainSizeScale = nextSize)
-                        },
-                        label = {
-                            Text(if (editParams.grainSizeScale > 1.1f) "Grain: LARGE" else "Grain: SMALL", fontSize = 10.sp)
                         }
                     )
                 }
             }
         }
 
-        // Pro Manual Controls Drawer (ISO, Kelvin)
+        // === MANUAL PRO DRAWER (ISO & Kelvin) ===
         if (showProDrawer) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .background(CameraSurface)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 TactileCameraDial(
@@ -334,7 +457,7 @@ fun CameraScreen(
                     modifier = Modifier.weight(1f)
                 )
                 TactileCameraDial(
-                    label = "WB (K)",
+                    label = "KELVIN",
                     value = manualSettings.kelvin.toFloat(),
                     range = 2500f..8500f,
                     step = 100f,
@@ -345,15 +468,15 @@ fun CameraScreen(
             }
         }
 
-        // Hardware-Inspired Dials (EV & Grain)
+        // === MECHANICAL EXPOSURE & GRAIN DIALS ===
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .padding(horizontal = 10.dp, vertical = 5.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             TactileCameraDial(
-                label = "EV COMP",
+                label = "EV DIAL",
                 value = manualSettings.evCompensation,
                 range = -3.0f..3.0f,
                 step = 0.3f,
@@ -365,7 +488,7 @@ fun CameraScreen(
                 modifier = Modifier.weight(1f)
             )
             TactileCameraDial(
-                label = "GRAIN",
+                label = "FILM GRAIN",
                 value = (activeProfile.grain.amount + editParams.grainOffset).coerceIn(0f, 1f),
                 range = 0f..1f,
                 step = 0.05f,
@@ -377,81 +500,110 @@ fun CameraScreen(
             )
         }
 
-        // Brand Selector Tabs
+        // === VINTAGE BRAND BADGES ===
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 12.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             CameraBrand.entries.forEach { brand ->
                 val selected = brand == selectedBrand
-                Text(
-                    text = brand.displayName,
-                    fontSize = 12.sp,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                    color = if (selected) ObsidianBg else Color.White,
+                val accent = brandAccentColor(brand)
+                Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(if (selected) KodakAmber else CameraSurface)
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(if (selected) accent else CameraSurface)
+                        .border(1.dp, if (selected) accent else VintageBorder, RoundedCornerShape(4.dp))
                         .clickable {
                             selectedBrand = brand
                             allProfiles.firstOrNull { it.brand == brand }?.let { activeProfile = it }
                         }
-                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                )
-            }
-        }
-
-        // Film Profile Strip (All 26 Profiles grouped by Brand)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 12.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            brandProfiles.forEach { profile ->
-                val isSelected = profile.id == activeProfile.id
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (isSelected) FujiEmerald.copy(alpha = 0.22f) else CameraSurface)
-                        .border(1.dp, if (isSelected) FujiEmerald else Color.Transparent, RoundedCornerShape(8.dp))
-                        .clickable { activeProfile = profile }
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                        .padding(horizontal = 11.dp, vertical = 5.dp)
                 ) {
-                    Text(profile.name, fontSize = 12.sp, color = Color.White)
+                    Text(
+                        text = brand.displayName.uppercase(),
+                        fontSize = 10.sp,
+                        letterSpacing = 1.1.sp,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.Bold,
+                        color = if (selected) ObsidianBg else WarmWhite
+                    )
                 }
             }
         }
 
-        // Bottom Shutter Bar
+        // === 35MM FILM ROLL / CANISTER STRIP ===
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 14.dp),
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            brandProfiles.forEach { profile ->
+                val isSelected = profile.id == activeProfile.id
+                val accent = brandAccentColor(profile.brand)
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(if (isSelected) Color(0xFF28241E) else CameraSurface)
+                        .border(1.dp, if (isSelected) accent else VintageBorder, RoundedCornerShape(4.dp))
+                        .clickable { activeProfile = profile }
+                        .padding(end = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Color-coded 35mm canister stripe
+                    Box(
+                        modifier = Modifier
+                            .width(5.dp)
+                            .height(28.dp)
+                            .background(if (isSelected) accent else accent.copy(alpha = 0.4f))
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = profile.name,
+                        fontSize = 12.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                        color = if (isSelected) WarmWhite else MutedSlate
+                    )
+                }
+            }
+        }
+
+        // === MECHANICAL SHUTTER DECK ===
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 26.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(
-                onClick = onOpenEditor,
+            // Film Roll / Darkroom Editor Button
+            Box(
                 modifier = Modifier
-                    .size(48.dp)
-                    .background(CameraSurface, CircleShape)
+                    .size(46.dp)
+                    .clip(CircleShape)
+                    .background(CameraSurface)
+                    .border(1.2.dp, VintageBorder, CircleShape)
+                    .clickable { onOpenEditor() },
+                contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Default.PhotoLibrary, contentDescription = "Open Photo Editor", tint = Color.White)
+                Icon(Icons.Default.PhotoLibrary, contentDescription = "Darkroom Editor", tint = WarmWhite, modifier = Modifier.size(20.dp))
             }
 
+            // Iconic Mechanical Threaded Shutter Release Button
             Box(
                 modifier = Modifier
                     .size(72.dp)
                     .clip(CircleShape)
-                    .border(3.dp, Color.White, CircleShape)
+                    .background(Color(0xFF2B2722))
+                    .border(2.5.dp, KodakAmber, CircleShape)
                     .padding(6.dp)
                     .clip(CircleShape)
-                    .background(if (isCapturing) LeicaRed else Color.White)
+                    .background(if (isCapturing) LeicaRed else WarmWhite)
                     .clickable(enabled = !isCapturing) {
                         isCapturing = true
                         cameraManager.captureHighResBitmap(
@@ -474,24 +626,92 @@ fun CameraScreen(
                                         saved
                                     }
                                     isCapturing = false
-                                    Toast.makeText(
-                                        context,
-                                        if (result.isSuccess) "Saved ${activeProfile.name}" else "Save failed",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                    result.onSuccess {
+                                        frameCount++
+                                        Toast.makeText(
+                                            context,
+                                            "Đã lưu ảnh ${activeProfile.name} (Pictures/FilmColorLab)",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }.onFailure { err ->
+                                        Toast.makeText(
+                                            context,
+                                            "Lỗi lưu ảnh: ${err.localizedMessage ?: err.javaClass.simpleName}",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
                                 }
                             },
-                            onError = {
-                                isCapturing = false
-                                Toast.makeText(context, "Capture error: ${it.message}", Toast.LENGTH_SHORT).show()
+                            onError = { err ->
+                                scope.launch {
+                                    isCapturing = false
+                                    Toast.makeText(context, "Lỗi chụp: ${err.localizedMessage ?: err.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+                                }
                             }
                         )
-                    }
-            )
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                // Classic red cable-release center thread dot
+                Box(
+                    modifier = Modifier
+                        .size(14.dp)
+                        .clip(CircleShape)
+                        .background(if (isCapturing) WarmWhite else LeicaRed)
+                )
+            }
 
-            TextButton(onClick = { editParams = EditParameters() }) {
-                Text("RESET", fontSize = 11.sp, color = Color(0xFF9EA0A8))
+            // Engraved Reset Button
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(CameraSurface)
+                    .border(1.dp, VintageBorder, RoundedCornerShape(4.dp))
+                    .clickable { editParams = EditParameters() }
+                    .padding(horizontal = 10.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = "RESET",
+                    fontSize = 10.sp,
+                    letterSpacing = 1.2.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = MutedSlate
+                )
             }
         }
     }
+}
+
+@Composable
+private fun VintageSwitchButton(
+    label: String,
+    active: Boolean,
+    activeColor: Color = KodakAmber,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(if (active) activeColor.copy(alpha = 0.2f) else ObsidianBg)
+            .border(1.dp, if (active) activeColor else VintageBorder, RoundedCornerShape(4.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 7.dp, vertical = 4.dp)
+    ) {
+        Text(
+            text = label,
+            fontSize = 9.sp,
+            letterSpacing = 0.9.sp,
+            fontFamily = FontFamily.Monospace,
+            fontWeight = FontWeight.Bold,
+            color = if (active) activeColor else MutedSlate
+        )
+    }
+}
+
+private fun brandAccentColor(brand: CameraBrand): Color = when (brand) {
+    CameraBrand.FUJIFILM -> FujiEmerald
+    CameraBrand.LEICA -> LeicaRed
+    CameraBrand.RICOH -> Color(0xFFB8B0A0)
+    CameraBrand.LUMIX -> Color(0xFFCC8B3C)
+    CameraBrand.KODAK -> KodakAmber
 }

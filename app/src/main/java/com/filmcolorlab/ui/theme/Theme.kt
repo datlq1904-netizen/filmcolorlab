@@ -5,13 +5,14 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val ObsidianBg = Color(0xFF0B0B0D)
-val CameraSurface = Color(0xFF151519)
-val LeicaRed = Color(0xFFD92B2B)
-val FujiEmerald = Color(0xFF00A878)
-val KodakAmber = Color(0xFFE5A93C)
-val WarmWhite = Color(0xFFF3F1EC)
-val MutedSlate = Color(0xFF8E9099)
+val ObsidianBg = Color(0xFF11100F)         // Matte vulcanite camera leatherette
+val CameraSurface = Color(0xFF1D1B18)      // Brushed gunmetal top deck
+val VintageBorder = Color(0xFF3A352E)      // Machined metal bevel
+val LeicaRed = Color(0xFFC83228)           // Classic red dot / shutter accent
+val FujiEmerald = Color(0xFF4CA87A)        // Vintage film box green
+val KodakAmber = Color(0xFFD4A853)         // Aged brass / champagne gold
+val WarmWhite = Color(0xFFEDE6D6)          // Engraved cream dial lettering
+val MutedSlate = Color(0xFF9C9486)         // Weathered nickel secondary text
 
 private val ProCameraColorScheme = darkColorScheme(
     primary = KodakAmber,

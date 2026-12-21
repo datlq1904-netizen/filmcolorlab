@@ -119,9 +119,11 @@ class ImageProcessor(
 
     override fun onDrawFrame(gl: GL10?) {
         if (isCameraOesMode) {
-            cameraSurfaceTexture?.let {
-                it.updateTexImage()
-                it.getTransformMatrix(texMatrix)
+            cameraSurfaceTexture?.let { st ->
+                runCatching {
+                    st.updateTexImage()
+                    st.getTransformMatrix(texMatrix)
+                }
             }
         } else {
             uploadPendingBitmapsIfNeeded()
@@ -273,7 +275,7 @@ class ImageProcessor(
         )
 
         val mat3 = profile.colorMatrix3x3.toFloatArray()
-        GLES30.glUniformMatrix3fv(GLES30.glGetUniformLocation(progPass1Color, "uColorMatrix"), 1, false, mat3, 0)
+        GLES30.glUniformMatrix3fv(GLES30.glGetUniformLocation(progPass1Color, "uColorMatrix"), 1, true, mat3, 0)
 
         val hslFlat = FloatArray(24)
         for (i in 0 until 8) {
@@ -387,6 +389,19 @@ class ImageProcessor(
         drawQuad()
     }
 
+    private fun releaseGlResources() {
+        GlShaderUtils.releaseFbo(fboColor); fboColor = null
+        GlShaderUtils.releaseFbo(fboOptics); fboOptics = null
+        GlShaderUtils.releaseFbo(fboBloomA); fboBloomA = null
+        GlShaderUtils.releaseFbo(fboBloomB); fboBloomB = null
+        if (input2dTextureId != 0) { GLES30.glDeleteTextures(1, intArrayOf(input2dTextureId), 0); input2dTextureId = 0 }
+        if (depthMaskTextureId != 0) { GLES30.glDeleteTextures(1, intArrayOf(depthMaskTextureId), 0); depthMaskTextureId = 0 }
+        if (lutTextureId != 0) { GLES30.glDeleteTextures(1, intArrayOf(lutTextureId), 0); lutTextureId = 0 }
+        intArrayOf(progPass1Color, progPass2Optics, progPass3Extract, progPass4Blur, progPass5Composite).forEach { prog ->
+            if (prog != 0) GLES30.glDeleteProgram(prog)
+        }
+    }
+
     private fun drawQuad() {
         quadVertices.position(0)
         GLES30.glEnableVertexAttribArray(0)
@@ -409,37 +424,56 @@ class ImageProcessor(
         params: EditParameters,
         depthMask: Bitmap? = null
     ): Bitmap {
-        val w = source.width
-        val h = source.height
+        val safeSource = if (source.config != Bitmap.Config.ARGB_8888) {
+            source.copy(Bitmap.Config.ARGB_8888, false)
+        } else {
+            source
+        }
+        val w = safeSource.width
+        val h = safeSource.height
 
-        val display: EGLDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
-        val version = IntArray(2)
-        EGL14.eglInitialize(display, version, 0, version, 1)
+        var display: EGLDisplay = EGL14.EGL_NO_DISPLAY
+        var eglContext: EGLContext = EGL14.EGL_NO_CONTEXT
+        var eglSurface: EGLSurface = EGL14.EGL_NO_SURFACE
 
-        val configAttribs = intArrayOf(
-            EGL14.EGL_RENDERABLE_TYPE, 0x0040, // EGL_OPENGL_ES3_BIT_KHR
-            EGL14.EGL_SURFACE_TYPE, EGL14.EGL_PBUFFER_BIT,
-            EGL14.EGL_RED_SIZE, 8,
-            EGL14.EGL_GREEN_SIZE, 8,
-            EGL14.EGL_BLUE_SIZE, 8,
-            EGL14.EGL_ALPHA_SIZE, 8,
-            EGL14.EGL_NONE
-        )
-        val configs = arrayOfNulls<EGLConfig>(1)
-        val numConfigs = IntArray(1)
-        EGL14.eglChooseConfig(display, configAttribs, 0, configs, 0, 1, numConfigs, 0)
+        return try {
+            display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
+            val version = IntArray(2)
+            if (!EGL14.eglInitialize(display, version, 0, version, 1)) {
+                error("eglInitialize failed")
+            }
 
-        val ctxAttribs = intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 3, EGL14.EGL_NONE)
-        val eglContext: EGLContext = EGL14.eglCreateContext(display, configs[0], EGL14.EGL_NO_CONTEXT, ctxAttribs, 0)
-        val pbufferAttribs = intArrayOf(EGL14.EGL_WIDTH, w, EGL14.EGL_HEIGHT, h, EGL14.EGL_NONE)
-        val eglSurface: EGLSurface = EGL14.eglCreatePbufferSurface(display, configs[0], pbufferAttribs, 0)
-        EGL14.eglMakeCurrent(display, eglSurface, eglSurface, eglContext)
+            // EGL_OPENGL_ES2_BIT (0x0004) works universally across Adreno/Mali/PowerVR while still allowing ES 3.0 context
+            val configAttribs = intArrayOf(
+                EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
+                EGL14.EGL_SURFACE_TYPE, EGL14.EGL_PBUFFER_BIT,
+                EGL14.EGL_RED_SIZE, 8,
+                EGL14.EGL_GREEN_SIZE, 8,
+                EGL14.EGL_BLUE_SIZE, 8,
+                EGL14.EGL_ALPHA_SIZE, 8,
+                EGL14.EGL_NONE
+            )
+            val configs = arrayOfNulls<EGLConfig>(1)
+            val numConfigs = IntArray(1)
+            EGL14.eglChooseConfig(display, configAttribs, 0, configs, 0, 1, numConfigs, 0)
+            val chosenConfig = configs[0] ?: error("No compatible EGLConfig found")
 
-        try {
+            val ctxAttribs = intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 3, EGL14.EGL_NONE)
+            eglContext = EGL14.eglCreateContext(display, chosenConfig, EGL14.EGL_NO_CONTEXT, ctxAttribs, 0)
+            if (eglContext == EGL14.EGL_NO_CONTEXT) error("eglCreateContext failed")
+
+            val pbufferAttribs = intArrayOf(EGL14.EGL_WIDTH, w, EGL14.EGL_HEIGHT, h, EGL14.EGL_NONE)
+            eglSurface = EGL14.eglCreatePbufferSurface(display, chosenConfig, pbufferAttribs, 0)
+            if (eglSurface == EGL14.EGL_NO_SURFACE) error("eglCreatePbufferSurface failed")
+
+            if (!EGL14.eglMakeCurrent(display, eglSurface, eglSurface, eglContext)) {
+                error("eglMakeCurrent failed")
+            }
+
             val offscreen = ImageProcessor(context, isCameraOesMode = false)
             offscreen.initGlPrograms()
             offscreen.allocateFbos(w, h)
-            offscreen.setEditorBitmap(source, depthMask)
+            offscreen.setEditorBitmap(safeSource, depthMask)
             offscreen.uploadPendingBitmapsIfNeeded()
             offscreen.ensureLutLoaded(profile)
             offscreen.renderPipeline(
@@ -456,14 +490,26 @@ class ImageProcessor(
             val pixelBuf = ByteBuffer.allocateDirect(w * h * 4).order(ByteOrder.nativeOrder())
             GLES30.glReadPixels(0, 0, w, h, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, pixelBuf)
             pixelBuf.rewind()
-            val outBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-            outBmp.copyPixelsFromBuffer(pixelBuf)
-            return outBmp
+            val glBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            glBmp.copyPixelsFromBuffer(pixelBuf)
+
+            // OpenGL origin is bottom-left; flip vertically so saved photo is right-side up
+            val flipMatrix = android.graphics.Matrix().apply { postScale(1f, -1f, w / 2f, h / 2f) }
+            val upright = Bitmap.createBitmap(glBmp, 0, 0, w, h, flipMatrix, false)
+            glBmp.recycle()
+            offscreen.releaseGlResources()
+            upright
+        } catch (_: Throwable) {
+            // Safe fallback so shutter press never loses the user's photo
+            safeSource.copy(Bitmap.Config.ARGB_8888, false)
         } finally {
-            EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
-            EGL14.eglDestroySurface(display, eglSurface)
-            EGL14.eglDestroyContext(display, eglContext)
-            EGL14.eglTerminate(display)
+            if (display != EGL14.EGL_NO_DISPLAY) {
+                EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
+                if (eglSurface != EGL14.EGL_NO_SURFACE) EGL14.eglDestroySurface(display, eglSurface)
+                if (eglContext != EGL14.EGL_NO_CONTEXT) EGL14.eglDestroyContext(display, eglContext)
+                EGL14.eglTerminate(display)
+            }
+            if (safeSource !== source) safeSource.recycle()
         }
     }
 

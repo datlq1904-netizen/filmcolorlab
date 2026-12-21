@@ -3,6 +3,9 @@ package com.filmcolorlab.camera
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageFormat
+import android.graphics.Matrix
 import android.graphics.SurfaceTexture
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -10,7 +13,6 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.params.RggbChannelVector
-import android.util.Range
 import android.view.Surface
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2CameraControl
@@ -35,15 +37,10 @@ import com.filmcolorlab.model.SceneDrAnalysis
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.util.concurrent.Executors
+import kotlin.math.abs
 import kotlin.math.atan2
+import kotlin.math.max
 
-/**
- * Bridges CameraX with Camera2 Interop for pro manual photography:
- * - OpenGL SurfaceTexture binding for 60fps Live Film Simulation
- * - AE Lock, AF Lock, EV Compensation (-3..+3), Manual ISO, Shutter Speed, WB Kelvin
- * - Live RGB Histogram & Auto-Match Lighting DR Analyzer
- * - Hardware Horizon Level Sensor
- */
 class CameraManager(private val context: Context) : SensorEventListener {
 
     private val cameraExecutor = Executors.newSingleThreadExecutor()
@@ -55,14 +52,21 @@ class CameraManager(private val context: Context) : SensorEventListener {
     private val _horizonRollDegrees = MutableStateFlow(0f)
     val horizonRollDegrees: StateFlow<Float> = _horizonRollDegrees
 
+    private val _isPhoneFlat = MutableStateFlow(false)
+    val isPhoneFlat: StateFlow<Boolean> = _isPhoneFlat
+
     private val _sceneDr = MutableStateFlow(SceneDrAnalysis())
     val sceneDr: StateFlow<SceneDrAnalysis> = _sceneDr
 
+    private var filteredAx = 0f
+    private var filteredAy = 9.8f
+    private var filteredAz = 0f
     private var frameThrottle = 0
 
     fun startSensors() {
-        val accel = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-        accel?.let { sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+        val gravity = sensorManager.getDefaultSensor(Sensor.TYPE_GRAVITY)
+            ?: sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        gravity?.let { sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME) }
     }
 
     fun stopSensors() {
@@ -70,11 +74,27 @@ class CameraManager(private val context: Context) : SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        if (event.sensor.type == Sensor.TYPE_ACCELEROMETER) {
-            val ax = event.values[0]
-            val ay = event.values[1]
-            val angleDeg = Math.toDegrees(atan2(ax.toDouble(), ay.toDouble())).toFloat()
-            _horizonRollDegrees.value = angleDeg
+        if (event.sensor.type == Sensor.TYPE_GRAVITY || event.sensor.type == Sensor.TYPE_ACCELEROMETER) {
+            val alpha = 0.16f
+            filteredAx += alpha * (event.values[0] - filteredAx)
+            filteredAy += alpha * (event.values[1] - filteredAy)
+            filteredAz += alpha * (event.values[2] - filteredAz)
+
+            // When phone is pointed nearly straight down/up, freeze horizon to prevent wild spinning
+            val flat = abs(filteredAz) > 8.8f
+            _isPhoneFlat.value = flat
+            if (!flat) {
+                // Positive roll = tilted left, negative = tilted right;
+                // atan2(ax, ay) gives tilt angle from portrait vertical; negate to keep horizon bar level with earth
+                val rawDeg = Math.toDegrees(atan2(filteredAx.toDouble(), filteredAy.toDouble())).toFloat()
+                // Normalize to [-90, +90] around nearest horizontal axis
+                val normalized = when {
+                    rawDeg > 90f -> rawDeg - 180f
+                    rawDeg < -90f -> rawDeg + 180f
+                    else -> rawDeg
+                }
+                _horizonRollDegrees.value = normalized
+            }
         }
     }
 
@@ -102,7 +122,7 @@ class CameraManager(private val context: Context) : SensorEventListener {
             }
 
             imageCapture = ImageCapture.Builder()
-                .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+                .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
                 .build()
 
             val analysis = ImageAnalysis.Builder()
@@ -123,7 +143,7 @@ class CameraManager(private val context: Context) : SensorEventListener {
     private fun analyzeFrame(proxy: ImageProxy) {
         try {
             frameThrottle++
-            if (frameThrottle % 6 != 0) return // ~5-10Hz histogram updates for smooth battery life
+            if (frameThrottle % 6 != 0) return
             val bmp = proxy.toBitmap()
             _sceneDr.value = ImageProcessor.analyzeSceneDynamicRange(bmp)
             bmp.recycle()
@@ -138,7 +158,6 @@ class CameraManager(private val context: Context) : SensorEventListener {
         val cam = camera ?: return
         val c2Control = Camera2CameraControl.from(cam.cameraControl)
 
-        // 1. Exposure Compensation (EV -3..+3 mapped to hardware steps)
         val expState = cam.cameraInfo.exposureState
         if (expState.isExposureCompensationSupported && !settings.isManualMode) {
             val step = expState.exposureCompensationStep.toFloat().coerceAtLeast(0.01f)
@@ -147,7 +166,6 @@ class CameraManager(private val context: Context) : SensorEventListener {
             cam.cameraControl.setExposureCompensationIndex(index)
         }
 
-        // 2. Camera2 Interop for AE/AF Lock, Manual ISO/Shutter, and Kelvin White Balance
         val builder = CaptureRequestOptions.Builder()
             .setCaptureRequestOption(CaptureRequest.CONTROL_AE_LOCK, settings.aeLocked)
 
@@ -176,9 +194,7 @@ class CameraManager(private val context: Context) : SensorEventListener {
         val factory = SurfaceOrientedMeteringPointFactory(1f, 1f)
         val point = factory.createPoint(normX, normY)
         val actionBuilder = FocusMeteringAction.Builder(point, FocusMeteringAction.FLAG_AF or FocusMeteringAction.FLAG_AE)
-        if (lockAf) {
-            actionBuilder.disableAutoCancel()
-        }
+        if (lockAf) actionBuilder.disableAutoCancel()
         cam.cameraControl.startFocusAndMetering(actionBuilder.build())
     }
 
@@ -188,8 +204,19 @@ class CameraManager(private val context: Context) : SensorEventListener {
         cap.takePicture(cameraExecutor, object : ImageCapture.OnImageCapturedCallback() {
             override fun onCaptureSuccess(image: ImageProxy) {
                 try {
-                    val bmp = image.toBitmap()
-                    onCaptured(bmp)
+                    val rotation = image.imageInfo.rotationDegrees
+                    val rawBmp = if (image.format == ImageFormat.JPEG) {
+                        val buffer = image.planes[0].buffer
+                        val bytes = ByteArray(buffer.remaining())
+                        buffer.get(bytes)
+                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                            ?: error("JPEG decode returned null")
+                    } else {
+                        image.toBitmap()
+                    }
+                    val oriented = orientAndScaleForGpu(rawBmp, rotation, maxLongEdge = 2560)
+                    if (oriented !== rawBmp) rawBmp.recycle()
+                    onCaptured(oriented)
                 } catch (e: Exception) {
                     onError(e)
                 } finally {
@@ -201,6 +228,17 @@ class CameraManager(private val context: Context) : SensorEventListener {
                 onError(exception)
             }
         })
+    }
+
+    private fun orientAndScaleForGpu(src: Bitmap, rotationDeg: Int, maxLongEdge: Int): Bitmap {
+        val longEdge = max(src.width, src.height)
+        val scale = if (longEdge > maxLongEdge) maxLongEdge.toFloat() / longEdge else 1f
+        if (rotationDeg == 0 && scale >= 0.999f) return src
+        val matrix = Matrix().apply {
+            if (scale < 0.999f) postScale(scale, scale)
+            if (rotationDeg != 0) postRotate(rotationDeg.toFloat())
+        }
+        return Bitmap.createBitmap(src, 0, 0, src.width, src.height, matrix, true)
     }
 
     @OptIn(ExperimentalCamera2Interop::class)
